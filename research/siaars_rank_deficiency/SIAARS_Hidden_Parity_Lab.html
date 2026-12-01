@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The hidden parity experiment · SIAARS / D33 AI Research</title>
+<meta name="description" content="Explore the December 1 SIAARS preprint. Color 18 groups, apply a hidden parity rule, and test all 262,144 possibilities against two matched controls.">
+<style>
+:root {
+  --paper: #f9f8f2;
+  --card: #fffef9;
+  --ink: #182f2b;
+  --text: #293e35;
+  --muted: #52655b;
+  --line: #cdd6c9;
+  --dark: #122c2b;
+  --accent: #91422c;
+  --mint: #a8dbbf;
+  --apricot: #f2aa86;
+  --serif: "STIX Two Text",Georgia,"Times New Roman",serif;
+  --sans: "Inter","Helvetica Neue",Arial,sans-serif;
+  --mono: "IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 22px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button,input,summary {
+  font: inherit;
+}
+button,summary,label.case-box {
+  cursor: pointer;
+}
+button,a,label,input {
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #a54620;
+  outline-offset: 4px;
+}
+h1,h2,h3,p,figure,dl,dd {
+  margin: 0;
+}
+h1,h2,h3 {
+  font-weight: 500;
+  line-height: 1.08;
+}
+h1,h2,h3 {
+  font-family: var(--serif);
+}
+.wrap {
+  width: min(1140px,calc(100% - 100px));
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 15px;
+}
+.skip:focus {
+  top: 12px;
+  background: white;
+  z-index: 10;
+  padding: 8px;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.mast-inner,.mast nav,.brand,.byline,.enter,.eyebrow,.key,.key span,.run-line,.cardhead,.board-tools,.sample-status,.source-grid a,footer .wrap {
+  display: flex;
+  align-items: center;
+}
+.mast-inner {
+  height: 70px;
+  justify-content: space-between;
+}
+.brand {
+  text-decoration: none;
+  gap: 12px;
+  font-size: 20px;
+  letter-spacing: -.045em;
+}
+.brand strong {
+  font-weight: 790;
+  letter-spacing: -.085em;
+}
+.brand-mark {
+  display: grid;
+  place-content: center;
+  width: 31px;
+  height: 31px;
+  color: #c4e8ba;
+  background: var(--dark);
+  font: bold 31px/.8 var(--serif);
+  border-radius: 5px;
+  padding-bottom: 4px;
+}
+.brand-divider {
+  width: 1px;
+  height: 20px;
+  background: #afbdaf;
+}
+.brand-research {
+  font: italic 21px/1 var(--serif);
+}
+.mast nav {
+  gap: 27px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mast nav a {
+  text-decoration: none;
+}
+.mast nav a:hover,.source-grid a:hover,.text-button:hover,footer a:hover {
+  text-decoration: underline;
+}
+.paper-link {
+  border: 1px solid #b9c6b9;
+  padding: 6px 12px;
+  border-radius: 30px;
+}
+.paper-link span {
+  margin-left: 4px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.17fr .83fr;
+  align-items: center;
+  gap: clamp(32px,5vw,80px);
+  padding: 49px 0 48px;
+}
+.eyebrow,.case-over,.live-mark,.case-picker legend,.summary-caption,.table-note,.byline span,.key,.run-line span,.row-label,.field-caption,footer span {
+  font-family: var(--mono);
+}
+.eyebrow,.case-over,.case-picker legend,.field-caption {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  gap: 11px;
+  color: #456650;
+}
+.rule {
+  width: 24px;
+  height: 2px;
+  background: #638669;
+}
+.hero-label {
+  color: #496d54;
+}
+.hero h1 {
+  font-size: clamp(53px,5.6vw,80px);
+  letter-spacing: -.064em;
+  line-height: .99;
+  margin: 17px 0;
+}
+.hero h1 em {
+  font-weight: normal;
+  color: var(--accent);
+}
+.dek {
+  font-size: clamp(17px,1.45vw,20px);
+  line-height: 1.43;
+  max-width: 510px;
+  color: var(--text);
+}
+.byline {
+  align-items: baseline;
+  gap: 10px 15px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 12px;
+}
+.byline span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.enter {
+  display: inline-flex;
+  gap: 23px;
+  background: var(--dark);
+  color: #fff;
+  border: 1px solid var(--dark);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .003em;
+  border-radius: 5px;
+  text-decoration: none;
+  padding: 10px 16px;
+  margin-top: 20px;
+}
+.enter:hover {
+  background: #2f5144;
+}
+.enter span {
+  font-size: 17px;
+}
+.fano-plate {
+  box-shadow: 0 8px 24px #152d2010;
+}
+.router-band {
+  background: #e8eee3;
+  border-block: 1px solid #d3ddcf;
+}
+.router-inner {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr;
+  gap: 42px;
+  padding-block: 26px;
+}
+.router-inner h2 {
+  font-size: 35px;
+  letter-spacing: -.05em;
+  margin-top: 8px;
+}
+.router-inner h2 span {
+  color: #7e9780;
+}
+.router-inner p {
+  font-size: 15px;
+  color: #2c4133;
+  line-height: 1.55;
+}
+.router-inner p+p {
+  margin-top: 6px;
+}
+.lab-section {
+  padding-block: 47px;
+}
+.section-title {
+  font-size: clamp(35px,3.6vw,49px);
+  letter-spacing: -.048em;
+  margin: 10px 0;
+}
+.section-intro {
+  max-width: 725px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.case-picker {
+  border: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+  min-width: 0;
+}
+.case-picker legend {
+  color: var(--muted);
+  margin-bottom: 6px;
+  padding: 0;
+}
+.case-picker label {
+  position: relative;
+  cursor: pointer;
+}
+.case-picker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.case-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 67px;
+  padding: 9px 36px 9px 16px;
+  border-radius: 6px;
+  border: 1px solid #bfcdbf;
+  background: var(--card);
+  height: 100%;
+}
+.case-over {
+  color: var(--muted);
+  font-size: 9.5px;
+}
+.case-title {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+.case-box i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #a0b3a2;
+  border-radius: 50%;
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 6px);
+}
+.case-picker input:checked+.case-box {
+  border-color: var(--dark);
+  color: #fff;
+  background: #21463b;
+}
+.case-picker input:checked+.case-box .case-over {
+  color: #bfdec7;
+}
+.case-picker input:checked+.case-box i {
+  border-color: #c8ebc8;
+  background: #c8ebc8;
+  box-shadow: inset 0 0 0 3px #21463b;
+}
+.case-picker input:focus-visible+.case-box,.parity-control input:focus-visible+.switch-track {
+  outline: 3px solid #b7562f;
+  outline-offset: 3px;
+}
+.case-description {
+  margin: 12px 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 1.5em;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  border: 1px solid #bdcabc;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 24px;
+  min-width: 0;
+}
+.cardhead {
+  justify-content: space-between;
+  gap: 8px;
+}
+.cardhead h3,.witness h3,.table-title {
+  font-size: 27px;
+  letter-spacing: -.042em;
+}
+.key,.key span {
+  gap: 5px;
+}
+.key {
+  gap: 12px;
+  font-size: 12px;
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border: 1px solid #556c60;
+}
+.zero {
+  background: var(--mint);
+  border-radius: 50%;
+}
+.one {
+  background: var(--apricot);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.board-groups {
+  display: grid;
+  gap: 12px;
+  margin: 19px 0;
+}
+.field-caption {
+  display: block;
+  color: var(--muted);
+  font-size: 9.5px;
+  margin-bottom: 5px;
+}
+.chipbar {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.group-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #f4f8ef;
+  color: var(--ink);
+  border: 1px solid #afc9b5;
+  border-radius: 5px;
+  padding: 8px 9px;
+  font: 600 13px/1 var(--mono);
+  min-height: 35px;
+  min-width: 42px;
+}
+.group-chip[aria-pressed=true] {
+  border-color: #dfb398;
+  background: #fcf1e7;
+}
+.group-chip:hover,.btn-secondary:not(:disabled):hover {
+  box-shadow: 0 0 0 1px #617b68;
+}
+.group-chip .dot {
+  width: 8px;
+  height: 8px;
+}
+.board-tools {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid #aab9aa;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.btn-secondary span {
+  margin-left: 5px;
+}
+.sample-status {
+  display: block;
+  padding: 11px 12px;
+  background: #f1f4eb;
+  border-left: 3px solid #7e9b80;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.sample-status.warning {
+  background: #fbefe3;
+  border-color: #b76038;
+}
+.sample-status b,.sample-status span {
+  display: block;
+}
+.sample-status span {
+  color: var(--muted);
+  margin-top: 2px;
+}
+.inspector {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.inspector summary {
+  font-size: 13px;
+  font-weight: 650;
+}
+.summary-caption {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 10.5px;
+  margin-left: .4em;
+}
+.inspector>p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.row-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.constraint {
+  display: grid;
+  grid-template-columns: 23px 1fr 12px;
+  align-items: center;
+  gap: 4px;
+  background: #f4f6ef;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px;
+  color: #284637;
+}
+.constraint.unmixed {
+  background: #f9e6d7;
+  color: #893e26;
+  border-color: #dba789;
+}
+.row-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+.members {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.member {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: 600 11px var(--mono);
+}
+.member .dot {
+  width: 6px;
+  height: 6px;
+}
+.row-icon {
+  font-size: 12px;
+  font-weight: 700;
+}
+.counts {
+  background: #f2f6ed;
+}
+.live-mark {
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #3b6146;
+}
+.live-mark i {
+  width: 7px;
+  height: 7px;
+  background: #498555;
+  border-radius: 50%;
+}
+.parity-control {
+  margin-top: 19px;
+  border: 1px solid #aebeaa;
+  background: #fffef8;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.parity-control b {
+  display: block;
+  font-size: 14px;
+}
+.parity-control small {
+  display: block;
+  font: 12px var(--mono);
+  color: #536953;
+  margin-top: 3px;
+}
+.parity-control input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.switch-track {
+  position: relative;
+  background: #7b897b;
+  width: 38px;
+  height: 23px;
+  border-radius: 40px;
+  flex: none;
+  transition: background .15s;
+}
+.switch-track:after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  left: 3px;
+  top: 3px;
+  transition: transform .15s;
+}
+.parity-control input:checked+.switch-track {
+  background: #255e48;
+}
+.parity-control input:checked+.switch-track:after {
+  transform: translateX(15px);
+}
+.readout {
+  margin: 21px 0 12px;
+}
+.big-number {
+  font: normal clamp(58px,5.6vw,74px)/1 var(--serif);
+  letter-spacing: -.065em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.readout .eyebrow {
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+.readout p {
+  color: #51644f;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.ledger {
+  font-size: 13px;
+}
+.ledger>div,.run-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.ledger>div {
+  padding: 6px 0;
+  border-top: 1px solid #d0dbcb;
+}
+.ledger dd {
+  font: 600 14px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.run-line {
+  border-top: 1px solid #c5d3c0;
+  padding-top: 10px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+.text-button {
+  border: 0;
+  background: none;
+  color: #34583f;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 650;
+}
+.run-line span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.witness {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eef2e7;
+  padding: 17px 21px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 15px;
+}
+.witness h3 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+.witness p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.witness-result {
+  grid-column: 1/-1;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.witness-result b {
+  font-size: 13px;
+}
+.witness-result code {
+  font-size: 12px;
+}
+.witness-result summary {
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.witness-result dl {
+  margin: 5px 0 10px;
+}
+.witness-result dt,.witness-result dd {
+  display: inline;
+  font-size: 12px;
+}
+.witness-result dt {
+  color: var(--muted);
+  margin-right: .6em;
+}
+.noscript {
+  border: 1px solid var(--accent);
+  padding: 12px;
+  margin: 12px 0;
+}
+.findings {
+  background: #eaf0e5;
+  border-block: 1px solid #cdd8c9;
+  padding: 42px 0;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+  margin: 25px 0 35px;
+}
+.proof-grid article {
+  border-top: 2px solid #7f9a7c;
+  padding-top: 12px;
+}
+.eq {
+  font: italic clamp(24px,2.6vw,36px)/1.2 var(--serif);
+  color: #85442f;
+  letter-spacing: -.03em;
+}
+.proof-grid h3 {
+  font: 650 16px/1.35 var(--sans);
+  margin: 9px 0 5px;
+}
+.proof-grid p,.detail-body p,.sources p {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.table-title {
+  margin-bottom: 4px;
+}
+.table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+thead {
+  background: #d9e5d6;
+}
+th,td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #c4d1c2;
+}
+thead th {
+  font: 650 10px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+tbody th {
+  font-weight: 600;
+}
+tbody td:not(:last-child) {
+  font-family: var(--mono);
+}
+.verdict {
+  display: inline-block;
+  border: 1px solid;
+  border-radius: 3px;
+  font: 650 10px/1.3 var(--mono);
+  padding: 2px 5px;
+}
+.yes {
+  color: #315f42;
+}
+.no {
+  color: #91492e;
+}
+.table-note {
+  font: 12px/1.5 var(--sans);
+  color: var(--muted);
+  margin-top: 10px;
+}
+.notes {
+  padding-block: 43px;
+}
+.notes .section-title {
+  margin-bottom: 18px;
+}
+.notes details {
+  border-top: 1px solid var(--line);
+}
+.notes details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.notes summary {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 13px 32px 13px 0;
+  list-style: none;
+  position: relative;
+}
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+.notes summary:after {
+  content: "+";
+  position: absolute;
+  right: 5px;
+  top: 12px;
+  font: 22px/1.2 var(--sans);
+  color: #628069;
+}
+.notes details[open]>summary:after {
+  content: "−";
+}
+.detail-body {
+  max-width: 870px;
+  padding: 0 0 16px;
+}
+.detail-body p+p {
+  margin-top: 8px;
+}
+.inline-math {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+.sources {
+  border-top: 1px solid var(--line);
+  padding: 29px 0 38px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 46px;
+}
+.sources h2 {
+  font-size: 29px;
+  letter-spacing: -.04em;
+  margin: 8px 0;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-content: start;
+  gap: 5px 20px;
+}
+.source-grid a {
+  font-size: 13px;
+  text-decoration: none;
+  color: #2f5940;
+  gap: 6px;
+}
+.source-grid span {
+  color: #66806b;
+}
+footer {
+  background: var(--dark);
+  color: #e3eddf;
+}
+footer .wrap {
+  padding: 18px 0;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+footer b {
+  font-size: 14px;
+}
+footer span {
+  font-size: 10px;
+  color: #cadacb;
+}
+footer a {
+  font-size: 12px;
+  text-decoration: none;
+}
+@media(max-width:950px) {
+  .wrap {
+    width: calc(100% - 52px);
+  }
+  .hero {
+    gap: 26px;
+    grid-template-columns: 1.04fr .96fr;
+  }
+  .hero h1 {
+    font-size: 60px;
+  }
+  .router-inner {
+    grid-template-columns: 1fr 2.8fr;
+    gap: 25px;
+  }
+  .bench {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 10px;
+  }
+  .card {
+    padding: 17px;
+  }
+  .row-list {
+    grid-template-columns: 1fr;
+  }
+  .sources {
+    gap: 20px;
+  }
+}
+@media(max-width:730px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+  .mast-inner {
+    height: 55px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 18px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 27px;
+  }
+  .brand-research {
+    font-size: 18px;
+  }
+  .mast nav {
+    gap: 13px;
+    font-size: 12px;
+  }
+  .nav-findings {
+    display: none;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding: 29px 0;
+  }
+  .hero h1 {
+    font-size: clamp(48px,9.6vw,67px);
+    line-height: 1.01;
+    margin: 12px 0;
+  }
+  .byline {
+    margin-top: 12px;
+  }
+  .enter {
+    margin-top: 13px;
+  }
+  .hero .fano-plate {
+    width: min(100%,500px);
+    justify-self: center;
+  }
+  .router-inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 21px 0;
+  }
+  .router-inner h2 {
+    font-size: 28px;
+    margin-top: 4px;
+  }
+  .router-inner p {
+    font-size: 14px;
+  }
+  .lab-section {
+    padding-block: 30px;
+  }
+  .case-picker {
+    gap: 5px;
+    margin-top: 13px;
+  }
+  .case-box {
+    padding: 8px;
+    min-height: 66px;
+  }
+  .case-box i {
+    display: none;
+  }
+  .case-title {
+    font-size: 14px;
+    line-height: 1.25;
+    margin-top: 3px;
+  }
+  .case-over {
+    font-size: 8px;
+    letter-spacing: .025em;
+  }
+  .bench {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .cardhead h3 {
+    font-size: 25px;
+  }
+  .row-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .witness {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+  .witness button {
+    justify-self: start;
+  }
+  .proof-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 18px 0 27px;
+  }
+  .proof-grid article {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .eq {
+    grid-row: 1 / 3;
+    font-size: 23px;
+  }
+  .proof-grid h3 {
+    margin: 0 0 5px;
+  }
+  .proof-grid p {
+    grid-column: 2;
+  }
+  .findings {
+    padding: 28px 0;
+  }
+  .sources {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .notes {
+    padding-block: 30px;
+  }
+  th,td {
+    padding: 8px 5px;
+  }
+  thead th {
+    font-size: 8.5px;
+  }
+  tbody th,tbody td {
+    font-size: 12px;
+  }
+  .table-note {
+    font-size: 11px;
+  }
+}
+@media(max-width:400px) {
+  .mast nav {
+    gap: 8px;
+  }
+  .paper-link {
+    padding: 3px 7px;
+  }
+  .brand-research {
+    font-size: 16px;
+  }
+  .row-list {
+    grid-template-columns: 1fr;
+  }
+  .proof-grid article {
+    display: block;
+  }
+  .proof-grid h3 {
+    margin: 4px 0;
+  }
+  .source-grid {
+    gap: 6px 9px;
+  }
+  .source-grid a {
+    font-size: 12px;
+  }
+  .case-title {
+    font-size: 13px;
+  }
+  .byline {
+    gap: 4px 12px;
+  }
+  .card {
+    padding: 14px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,*:after {
+    transition: none!important;
+  }
+}
+.detail-body pre {
+  background: #eaf0e4;
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.5 var(--mono);
+  border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to experiment</a>
+<header class="mast"><div class="wrap mast-inner">
+<a href="#top" class="brand" aria-label="D33 AI Research, back to top"><span class="brand-mark" aria-hidden="true">∷</span><strong>D33 AI</strong><span class="brand-divider"></span><span class="brand-research">Research</span></a>
+<nav aria-label="Page navigation"><a href="#experiment">Experiment</a><a href="#findings" class="nav-findings">Findings</a><a class="paper-link" href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/paper/paper.pdf">Preprint <span aria-hidden="true">↗︎</span></a></nav>
+</div></header>
+<main id="top">
+<section class="hero wrap">
+<div class="hero-copy">
+<div class="eyebrow hero-label"><span class="rule"></span>SIAARS &nbsp;/&nbsp; Interactive preprint</div>
+<h1>Where did the<br><em>600 colorings</em> go?</h1>
+<p class="dek">Can 74 integers split into two equal sums? Coloring the groups gives 600 candidates. One equation hidden in the integers rules them all out.</p>
+<div class="byline"><b>Kellar A. Moore &amp; Troy Hamner</b><span>December 1, 2026</span></div>
+<a href="#experiment" class="enter">Try the experiment <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="fano-plate" style="margin:0;overflow:hidden;border:1px solid #294b46;border-radius:16px;background:#122c2b;color:#edf2dc;text-align:left">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px 0">
+    <span style="font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.01em">Punctured Fano plane</span>
+    <span style="color:#bdd0c4;font:11px/1.4 ui-monospace,monospace">7 points · 6 triples</span>
+  </div>
+  <svg viewBox="0 0 440 246" role="img" aria-labelledby="fano-plate-title fano-plate-desc" style="display:block;width:100%;height:auto;max-height:276px">
+    <title id="fano-plate-title">A valid coloring of the punctured Fano plane</title>
+    <desc id="fano-plate-desc">Six solid lines each join one apricot terminal and two mint interior points. The dashed circle marks the deleted triple C, D, W. Its three terminals share the same color. The solid triples are D–R2–R4, R2–W–R5, W–R4–R6, R4–R5–C, R5–R6–D and R6–C–R2.</desc>
+    <defs>
+      <pattern id="fano-plate-dots" width="15" height="15" patternUnits="userSpaceOnUse">
+        <circle cx="7.5" cy="7.5" r=".8" fill="#779a8c" opacity=".23"/>
+      </pattern>
+      <radialGradient id="fano-plate-halo">
+        <stop offset="0" stop-color="#527b64" stop-opacity=".21"/>
+        <stop offset="1" stop-color="#527b64" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect x="12" y="12" width="416" height="228" fill="url(#fano-plate-dots)"/>
+    <ellipse cx="220" cy="133" rx="160" ry="106" fill="url(#fano-plate-halo)"/>
+    <g fill="none" stroke="#8ab2a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M220 27 104 227.918H336Z"/>
+      <path d="M220 27V227.918 M104 227.918 278 127.459 M336 227.918 162 127.459"/>
+    </g>
+    <circle cx="220" cy="160.945" r="66.973" fill="none" stroke="#ffbb90" stroke-width="2" stroke-dasharray="5 4"/>
+    <g fill="#8de0c1" stroke="#122c2b" stroke-width="3">
+      <circle cx="220" cy="27" r="7.8"/><circle cx="104" cy="227.918" r="7.8"/>
+      <circle cx="336" cy="227.918" r="7.8"/><circle cx="220" cy="160.945" r="7.8"/>
+    </g>
+    <g fill="#ffbb90" stroke="#122c2b" stroke-width="3" stroke-linejoin="round">
+      <path d="m162 118.459 9 9-9 9-9-9z"/>
+      <path d="m278 118.459 9 9-9 9-9-9z"/>
+      <path d="m220 218.918 9 9-9 9-9-9z"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600" paint-order="stroke" stroke="#122c2b" stroke-width="4" stroke-linejoin="round">
+      <g fill="#d5f0dc">
+        <text x="234" y="30">R2</text><text x="73" y="232">R4</text>
+        <text x="350" y="232">R5</text><text x="230" y="157">R6</text>
+      </g>
+      <g fill="#ffbb90">
+        <text x="142" y="130">D</text><text x="290" y="130">W</text><text x="229" y="222">C</text>
+      </g>
+    </g>
+  </svg>
+  <div style="display:flex;justify-content:center;gap:19px;flex-wrap:wrap;margin:3px 12px 15px;color:#d8e5d9;font:11px/1.5 ui-monospace,monospace">
+    <span><i aria-hidden="true" style="display:inline-block;vertical-align:middle;width:19px;border-top:2px solid #8ab2a6;margin-right:6px"></i>Retained triple</span>
+    <span><i aria-hidden="true" style="display:inline-block;vertical-align:middle;width:19px;border-top:2px dashed #ffbb90;margin-right:6px"></i>Deleted triple</span>
+  </div>
+  <figcaption style="margin:0;border-top:1px solid #31504a;padding:13px 22px 15px;color:#deeadc;font:13px/1.5 system-ui,sans-serif">Every solid line uses both colors. In every valid coloring of this block, <strong style="color:#ffbb90;font-weight:650">C, D and W</strong> share one color.</figcaption>
+</figure>
+</section>
+<section class="router-band"><div class="wrap router-inner">
+<div><div class="eyebrow">The research system</div><h2>SIAARS <span>/</span> QSP</h2></div>
+<div><p><strong>SIAARS is a hybrid quantum–classical solver router.</strong> It inspects a problem, chooses a method suited to its structure and returns evidence someone else can check. Classical solvers are the default. The architecture can route to quantum hardware when evidence supports an advantage and the run is authorized.</p>
+<p>Here, spotting the hidden equation lets a classical route rule out an impossible split before a general solver needs to search for one. Across 183 study inputs, generic SAT solver handoffs fell from <strong>57 to 7</strong>, and both routers agreed with direct Z3 on every decision. This experiment ran on a CPU.</p></div></div></section>
+<section class="wrap lab-section" id="experiment" aria-labelledby="exp-title">
+<div class="eyebrow"><span class="rule"></span>Interactive experiment</div>
+<h2 class="section-title" id="exp-title">Color the constraints.</h2>
+<p class="section-intro">Give each group a 0 or 1. A triple is mixed when it contains both. The starting coloring passes all 14 triples. Switch on hidden parity, then try a matched control.</p>
+<noscript><p class="noscript">Enable JavaScript to edit colorings and run the exact enumeration. The proof and published results are available below.</p></noscript>
+<fieldset class="case-picker"><legend>Select a deck</legend>
+<label><input type="radio" name="deck" value="obstruction" checked><span class="case-box"><span class="case-over">Original deck</span><span class="case-title">Fano obstruction</span><i aria-hidden="true"></i></span></label>
+<label><input type="radio" name="deck" value="twist"><span class="case-box"><span class="case-over">Matched control A</span><span class="case-title">Incidence swap</span><i aria-hidden="true"></i></span></label>
+<label><input type="radio" name="deck" value="cyclic"><span class="case-box"><span class="case-over">Matched control B</span><span class="case-title">Cyclic triples</span><i aria-hidden="true"></i></span></label>
+</fieldset>
+<p class="case-description" id="case-note"></p>
+<div class="bench">
+<section class="card workbench" aria-labelledby="board-title">
+<div class="cardhead"><h3 id="board-title">Your coloring</h3><div class="key"><span><i class="dot zero"></i>0</span><span><i class="dot one"></i>1</span></div></div>
+<p class="sub">Tap a group to flip its bit everywhere it appears.</p>
+<div class="board-groups" id="groups"></div>
+<div class="board-tools"><button type="button" class="btn-secondary" id="next-mixed">Next mixed coloring <span aria-hidden="true">→</span></button><button type="button" class="btn-secondary" id="load-match">Load attainable coloring</button></div>
+<div class="sample-status" id="sample-status" role="status" aria-live="polite"></div>
+<details class="inspector" id="rows-details"><summary>Inspect the 14 triples <span class="summary-caption" id="row-count"></span></summary>
+<p>Each row must contain a 0 and a 1. The same label always means the same group.</p><div id="row-list" class="row-list"></div></details>
+</section>
+<section class="card counts" aria-labelledby="counts-title">
+<div class="cardhead"><h3 id="counts-title">Live enumeration</h3><span class="live-mark"><i></i>Local CPU</span></div>
+<p class="sub">The browser tests every possible coloring. Flipping a group edits your sample while the deck totals stay fixed.</p>
+<label class="parity-control" for="hidden-parity"><span><b>Enforce hidden parity</b><small>A = B ⊕ C ⊕ D</small></span><input id="hidden-parity" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
+<div class="readout" aria-live="polite" aria-atomic="true"><span class="eyebrow" id="active-rule"></span><div class="big-number" id="active-count">…</div><p id="count-caption"></p></div>
+<dl class="ledger"><div><dt>Group assignments checked</dt><dd id="total-count">…</dd></div><div><dt>Pass all 14 triples</dt><dd id="free-count">…</dd></div><div><dt>Pass triples and hidden parity</dt><dd id="image-count">…</dd></div></dl>
+<div class="run-line"><button id="rerun" type="button" class="text-button">↻&nbsp; Rerun enumeration</button><span id="run-time" role="status"></span></div>
+</section>
+</div>
+<section class="witness" aria-labelledby="verify-title">
+<div><div class="eyebrow">Integer evidence</div><h3 id="verify-title">Can this coloring split the weights?</h3><p id="witness-info"></p></div>
+<button class="btn-secondary" type="button" id="check-witness" disabled>Verify integer sums</button>
+<div id="witness-result" class="witness-result" aria-live="polite" hidden></div>
+</section>
+</section>
+<section id="findings" class="findings"><div class="wrap">
+<div class="eyebrow"><span class="rule"></span>Reading the result</div><h2 class="section-title">Why the 600 disappear.</h2>
+<div class="proof-grid">
+<article><div class="eq">A ≠ B</div><h3>The split forces opposites</h3><p>One Fano point is split into A and B. Giving them the same color would restore a seven-point system that cannot have both colors on every line.</p></article>
+<article><div class="eq">C = D = W</div><h3>The gap forces agreement</h3><p>In a second Fano plane, one line is removed. If its three points had both colors, the line could be put back, producing the same impossibility.</p></article>
+<article><div class="eq">A ⊕ B = C ⊕ D</div><h3>The source couples them</h3><p>XOR is 1 when two bits differ. Every locally valid coloring makes the left side 1 and the right side 0. The integers require equality, so none can yield a partition.</p></article>
+</div>
+<h3 class="table-title">What the controls change</h3>
+<p class="sub">All three decks have 74 weights, 18 groups, rank 17 and identical group degrees. The pattern of connections changes the decision.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Deck</th><th scope="col">Free mixed</th><th scope="col">Attainable mixed</th><th scope="col">Equal-sum partition</th></tr></thead><tbody>
+<tr><th scope="row">Fano obstruction</th><td>600</td><td>0</td><td><span class="verdict no">NO</span></td></tr>
+<tr><th scope="row">Incidence swap</th><td>1,320</td><td>360</td><td><span class="verdict yes">YES</span></td></tr>
+<tr><th scope="row">Cyclic triples</th><td>3,240</td><td>1,680</td><td><span class="verdict yes">YES</span></td></tr>
+</tbody></table></div><p class="table-note">Published group-coloring counts. A coloring and its complement count separately. One attainable coloring can lift to several indexed subsets.</p>
+</div></section>
+<section class="wrap notes" id="methods">
+<div class="eyebrow"><span class="rule"></span>Technical annotations</div><h2 class="section-title">Under the hood.</h2>
+<details><summary>How do 74 integers become a coloring puzzle?</summary><div class="detail-body"><p>PARTITION asks whether an indexed list of integers can be divided into two subsets of equal sum. Each deck here has 38 occupied base-eight digits. Every digit occurs in four items, so an equal split must select exactly two at each digit. All sums stay below eight at each position and no carry can disguise a mismatch.</p><p>The deck contains 18 physical source items, 14 private slack items and 42 items in six parity gadgets. In each core row, a slack bit can bring three group bits up to two selected items exactly when the triple contains both colors. Each compatible gadget boundary has a completion. These facts connect a feasible group coloring back to an integer partition.</p></div></details>
+<details><summary>Where does the hidden equation come from?</summary><div class="detail-body"><p>The source bits p, q and r give B = p, C = q and D = r, while A = p ⊕ q ⊕ r. This makes A ⊕ B ⊕ C ⊕ D = 0 mandatory. The forms for W, E0, E1 and E2 are x ⊕ y ⊕ z, x ⊕ s ⊕ t, y ⊕ s ⊕ t and z ⊕ s ⊕ t. Those four outputs are independent, and ten other groups have private sources.</p><p>Over the binary field the source map has rank 3 + 4 + 10 = 17. Exactly 2<sup>17</sup> of 2<sup>18</sup> group assignments are attainable before the mixed-triple test. One missing dimension is enough to reverse the relaxed YES decision. The construction establishes that minimum deficit. It leaves open how small the number of weights or groups could be.</p></div></details>
+<details><summary>Why is the Fano plane impossible to color, and why exactly 600?</summary><div class="detail-body"><p>Every pair of Fano points occurs on exactly one of its seven lines. Each mixed line has one same-color pair, so seven mixed lines would account for seven such pairs. The most even division of seven points is 3 and 4. Even that division has 3 + 6 = 9 same-color pairs. Seven cannot account for nine.</p><p>With the source equation switched off, the three blocks can be colored independently. The original split block admits 10 colorings, the punctured block admits 10 and the detached triple admits 6, giving 10 × 10 × 6 = 600. The incidence swap changes the middle factor to 22. The cyclic replacement changes the first factor to 54.</p></div></details>
+<details><summary>How can I reproduce the counts from the raw weights?</summary><div class="detail-body"><p>This interactive lab starts with the 14 published triples. For a separate check that starts with the original integers, run the audit from the repository root with Python 3.10 or newer and assertions enabled.</p><pre><code>python3 research/siaars_rank_deficiency/experiment/audit.py verify --supplement</code></pre><p>The audit checks all three decks. Compare its output with the recorded counts below. The control witness button in this lab uses the construction hints to rebuild a subset for your particular coloring and sums the original weights.</p></div></details>
+<details><summary>What did the December 1 benchmark measure?</summary><div class="detail-body"><p>On 127 archived and 56 new inputs, the earlier router, rank-aware router and direct Z3 agreed on 134 YES and 49 NO decisions. The rank-aware router used generic SAT seven times, down from 57. Relative to the earlier router, the geometric mean speedup was 1.11× with fresh processes and 1.56× with warm workers.</p><p>The three decks in this lab were constructed afterward as a separate challenge. Their cold speed ratio was 0.93×. They isolate a correctness boundary. The study used constructed and archived cases, and an external blinded holdout remains a separate test of generalization.</p></div></details>
+<details open><summary>What does this say about P versus NP?</summary><div class="detail-body"><p><strong>P versus NP remains open.</strong> Checking a proposed integer split requires only adding and comparing the two sums. The decision problem asks whether any equal split exists. Unrestricted binary-encoded PARTITION is weakly NP-complete. A deterministic polynomial-time decision algorithm for every such input would imply P = NP.</p><p>For recognized layouts, the paper bounds exact grouped counting by <span class="inline-math">2<sup>d+k</sup> × poly(L)</span> bit operations. Here <i>d</i> is the number of independent parity restrictions, <i>k</i> is the largest component after the paper’s legal reductions, and <i>L</i> is the binary input length. Bounded parameters give a tractable subcase. They can grow with the input, and a contradiction in one deck supplies no general lower bound for other algorithms.</p></div></details>
+</section>
+<section id="sources" class="wrap sources"><div><div class="eyebrow">Sources &amp; reproduction</div><h2>The December 1 preprint</h2><p><cite>Hidden Parity Beyond the Fano Family: Rank-Aware Solver Routing for Sparse Integer Partition.</cite> Kellar A. Moore and Troy Hamner, D33 AI. Research preprint for technical review.</p></div><div class="source-grid">
+<a href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/paper/paper.pdf">Read the paper <span>↗︎</span></a>
+<a href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/experiment/CHALLENGE.md">Challenge and controls <span>↗︎</span></a>
+<a href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/experiment/data/challenge/build_challenge.py">Constraint generator <span>↗︎</span></a>
+<a href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/experiment/results/supplement_audit.json">Recorded counts <span>↗︎</span></a>
+<a href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/experiment/THEORY.md">Definitions and proofs <span>↗︎</span></a>
+<a href="https://github.com/D33Ai/QSP-Benchmark-Research/blob/4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74/research/siaars_rank_deficiency/reproducibility/README.md">Replication instructions <span>↗︎</span></a>
+<a href="https://github.com/D33Ai/QSP/blob/main/docs/ARCHITECTURE.md">QSP architecture <span>↗︎</span></a>
+<a href="https://hardness.mit.edu/drafts/2022-09-21.pdf#page=155">Complexity of PARTITION <span>↗︎</span></a>
+<a href="https://www.claymath.org/millennium/p-vs-np/">Clay Institute · P vs NP <span>↗︎</span></a>
+</div></section>
+</main>
+<footer><div class="wrap"><b>D33 AI Research</b><span>SIAARS · Super Intelligence Assisted Algorithmic Route and Solver</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+// Logical group order in build_challenge.py, before item and digit shuffling.
+const Siaars = (() => {
+  const labels = [
+    'A', 'B', 'C', 'D', 'W', 'E0', 'E1', 'E2',
+    'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'R2', 'R4', 'R5', 'R6'
+  ];
+  const splitFano = [
+    'A L1 L3', 'L1 L2 L4', 'L2 L3 L5', 'L3 L4 L6',
+    'L4 L5 B', 'L5 L6 L1', 'L6 B L2'
+  ];
+  const splitCyclic = [
+    'A L1 L2', 'L1 L2 L3', 'L2 L3 L4', 'L3 L4 L5',
+    'L4 L5 L6', 'L5 L6 B', 'L6 B L1'
+  ];
+  const punctured = [
+    'D R2 R4', 'R2 W R5', 'W R4 R6', 'R4 R5 C', 'R5 R6 D', 'R6 C R2'
+  ];
+  const swapped = ['W R2 R4', 'R2 D R5', ...punctured.slice(2)];
+
+  function makeCase(left, right) {
+    const names = [...left, ...right, 'E0 E1 E2'];
+    const rows = names.map(row => row.split(' ').map(name => labels.indexOf(name)));
+    return { rows };
+  }
+
+  const cases = {
+    obstruction: makeCase(splitFano, punctured),
+    twist: makeCase(splitFano, swapped),
+    cyclic: makeCase(splitCyclic, punctured)
+  };
+
+  function bit(mask, index) {
+    return (mask >>> index) & 1;
+  }
+
+  function isMixed(mask, [a, b, c]) {
+    const x = bit(mask, a);
+    return x !== bit(mask, b) || x !== bit(mask, c);
+  }
+
+  function parityOK(mask) {
+    // The sole missing dimension is A = B XOR C XOR D.
+    return bit(mask, 0) === (bit(mask, 1) ^ bit(mask, 2) ^ bit(mask, 3));
+  }
+
+  function enumerate(key) {
+    const total = 2 ** labels.length;
+    const rowMasks = cases[key].rows.map(([a, b, c]) => (1 << a) | (1 << b) | (1 << c));
+    const free = [];
+    const attainable = [];
+    for (let mask = 0; mask < total; mask++) {
+      const allMixed = rowMasks.every(row => {
+        const ones = mask & row;
+        return ones !== 0 && ones !== row;
+      });
+      if (allMixed) {
+        free.push(mask);
+        if (parityOK(mask)) attainable.push(mask);
+      }
+    }
+    return { total, free, attainable };
+  }
+
+  return { labels, cases, bit, isMixed, parityOK, enumerate };
+})();
+// Witnesses for the two published controls. Each deck stores its original indexed
+// hex weights, the raw item for each source, and its 14 core digits from the
+// pinned construction hints. All integer verification uses exact BigInt sums.
+const Witness = (() => {
+  const decks = {
+    "twist": {
+      "weights": [
+        "0x200000008000200000000000",
+        "0x1200000000000000000000000",
+        "0x41000",
+        "0x1000200000000000000000",
+        "0x1000000000000000001000000000",
+        "0x8000008000000000000040",
+        "0x40001000000000000",
+        "0x8000000000",
+        "0x40",
+        "0x8000000200200000000000000000",
+        "0x40200000000040",
+        "0x1008040000000000000",
+        "0x1000000000000000000000008",
+        "0x200008000000000000",
+        "0x40000000000000",
+        "0x1000000008000000040",
+        "0x1000000000000040000000000",
+        "0x40000000000008000000",
+        "0x8000040000000000000000000000",
+        "0x200000000000",
+        "0x1000000000000",
+        "0x8000000000008000000",
+        "0x200000",
+        "0x1000000000",
+        "0x1000000",
+        "0x41200000",
+        "0x1000000000000000000",
+        "0x40000000",
+        "0x1000000000000000000000040000",
+        "0x8000000001000000000000000",
+        "0x8000200000000000000000000",
+        "0x200000000000040000000000",
+        "0x200000040000000000000000000",
+        "0x8000000000000000000000",
+        "0x1000000008000000000000",
+        "0x200040000",
+        "0x8001000000200000000",
+        "0x40000000000008000000000000",
+        "0x200001000000000000000",
+        "0x1000000000000000040000200",
+        "0x1000000000000000000000001000",
+        "0x200000008000000000000000000",
+        "0x40000000001000000000",
+        "0x200000000000000000000008",
+        "0x200000000000000008000",
+        "0x40200000000000000",
+        "0x1",
+        "0x40000000200000000000000",
+        "0x1000000000000000000200000000",
+        "0x1000000200001",
+        "0x8001000000200000000000",
+        "0x40000201",
+        "0x40000000008",
+        "0x40001000000000000000000000",
+        "0x8000000000000200000000000000",
+        "0x208000000000000000000040000",
+        "0x8000000000040000000000000000",
+        "0x40001000001",
+        "0x48000000000000000000",
+        "0x8000000200000",
+        "0x200",
+        "0x1000000200000008000000",
+        "0x200001000",
+        "0x40000040000000000000000",
+        "0x8000000040008000000000",
+        "0x40000000200000000000000000",
+        "0x200000000000000000008000000",
+        "0x8000000000000000",
+        "0x1000001000200",
+        "0x8000000008",
+        "0x8000000000000000000008000",
+        "0x1000008000",
+        "0x1000000000008000",
+        "0x40040000000000000000001000"
+      ],
+      "sourceItems": [
+        0,
+        57,
+        39,
+        61,
+        9,
+        73,
+        55,
+        36,
+        15,
+        50,
+        64,
+        11,
+        5,
+        10,
+        68,
+        49,
+        51,
+        25
+      ],
+      "coreDigits": [
+        13,
+        24,
+        29,
+        18,
+        21,
+        2,
+        15,
+        16,
+        3,
+        7,
+        0,
+        10,
+        8,
+        12
+      ]
+    },
+    "cyclic": {
+      "weights": [
+        "0x1000001000000000000000200000",
+        "0x8000040000000000000000000000",
+        "0x8000000000000000000",
+        "0x200000000000040000000000",
+        "0x208000000000000000001000000",
+        "0x40040000000000000",
+        "0x208000000200000000000000000",
+        "0x200000",
+        "0x1000000200000000040",
+        "0x1000000000000000000000001",
+        "0x1000000000000000000000",
+        "0x1000000008000040000000000000",
+        "0x8000000000000001",
+        "0x200200000000",
+        "0x40040000000000000000",
+        "0x40000000000000040",
+        "0x200000000000000000000000000",
+        "0x1000000008",
+        "0x8000040000040000",
+        "0x1000000000008",
+        "0x240000000000000000001000000",
+        "0x40000000000000008008000000",
+        "0x8000000",
+        "0x200000000000000000001000",
+        "0x200000000000000000001",
+        "0x200008000000000000000",
+        "0x40001000000000000000000",
+        "0x8000000000000",
+        "0x1000000000000000000001000",
+        "0x40000000000000000009000000",
+        "0x40000000000000000000200",
+        "0x8000200000001000000000000000",
+        "0x8000000000008000",
+        "0x40000001000",
+        "0x41000000000000000",
+        "0x8000000000000000000000000200",
+        "0x8001",
+        "0x1000000000000000000000000000",
+        "0x40000008",
+        "0x200000000000000008000",
+        "0x1001000000000",
+        "0x200200",
+        "0x1000000",
+        "0x8000000200000008000000000",
+        "0x200000000000000000",
+        "0x8000000000000000000000000",
+        "0x1000000048000000000000",
+        "0x8000000000000000040000",
+        "0x8000000000200000000000",
+        "0x40000000000000",
+        "0x200040000",
+        "0x1000008000000",
+        "0x200000200000200000000",
+        "0x1008000000000000000000000",
+        "0x1000000000000000200",
+        "0x8000000000",
+        "0x1000000000000008000040000000",
+        "0x200000040000",
+        "0x200040000000000",
+        "0x8000008000000200000",
+        "0x1008000000001000000000",
+        "0x1000040000000",
+        "0x40000000000000000040",
+        "0x40001000000000000000",
+        "0x200000008000000008",
+        "0x40040000000000000008000",
+        "0x40000000000000000000000000",
+        "0x1000000000000040",
+        "0x200000000200000000000000",
+        "0x8000000000000200000000",
+        "0x1000000000000000000000000",
+        "0x200000000001000",
+        "0x1040000000",
+        "0x8000000001000000000000000000"
+      ],
+      "sourceItems": [
+        64,
+        56,
+        60,
+        8,
+        65,
+        31,
+        52,
+        18,
+        21,
+        29,
+        20,
+        4,
+        6,
+        43,
+        59,
+        11,
+        0,
+        46
+      ],
+      "coreDigits": [
+        9,
+        34,
+        8,
+        35,
+        33,
+        23,
+        13,
+        25,
+        7,
+        18,
+        36,
+        28,
+        17,
+        32
+      ]
+    }
+  };
+  const compiled = new Map();
+
+  function compileDeck(deck) {
+    const weights = deck.weights.map(BigInt);
+    const total = weights.reduce((sum, w) => sum + w, 0n);
+    const coreDigits = new Set(deck.coreDigits);
+    const rows = Array.from({length: 38}, () => []);
+    const itemDigits = weights.map((weight, item) => {
+      const digits = [];
+      for (let d = 0; d < rows.length; d++) {
+        if (weight & (1n << BigInt(3 * d))) {
+          rows[d].push(item);
+          digits.push(d);
+        }
+      }
+      return digits;
+    });
+
+    // In each K4 gadget the six edge items join pairs of non-core rows.
+    // The four boundary items touch one row each. Tabulate all realizable
+    // boundary patterns by trying the 64 subsets of the six edge items.
+    const seen = new Set(coreDigits);
+    const gadgets = [];
+    for (let start = 0; start < rows.length; start++) {
+      if (seen.has(start)) continue;
+      const digits = [start];
+      seen.add(start);
+      for (const digit of digits) {
+        for (const item of rows[digit]) {
+          if (itemDigits[item].length !== 2) continue;
+          for (const other of itemDigits[item]) {
+            if (!seen.has(other)) {
+              seen.add(other);
+              digits.push(other);
+            }
+          }
+        }
+      }
+      const items = [...new Set(digits.flatMap(d => rows[d]))];
+      const interior = items.filter(item => itemDigits[item].length === 2 &&
+                                           itemDigits[item].every(d => digits.includes(d)));
+      const boundary = digits.map(d => rows[d].find(item => !interior.includes(item)));
+      const output = boundary.find(item => !deck.sourceItems.includes(item));
+      const completions = new Map();
+      for (let pattern = 0; pattern < 64; pattern++) {
+        const chosen = interior.filter((_, i) => (pattern >> i) & 1);
+        const needed = digits.map(d => 2 - rows[d].filter(item => chosen.includes(item)).length);
+        if (needed.every(b => b === 0 || b === 1)) {
+          const key = needed.reduce((mask, b, i) => mask | (b << i), 0);
+          completions.set(key, chosen);
+        }
+      }
+      gadgets.push({boundary, output, completions});
+    }
+    const cores = deck.coreDigits.map(d => ({
+      row: rows[d],
+      slack: rows[d].find(item => itemDigits[item].length === 1)
+    }));
+    return {sourceItems: deck.sourceItems, weights, total, gadgets, cores};
+  }
+
+  function verify(key, mask) {
+    if ((key !== 'twist' && key !== 'cyclic') ||
+        !Number.isInteger(mask) || mask < 0 || mask >= 2 ** 18) return null;
+    const color = index => (mask >> index) & 1;
+    if (color(0) !== (color(1) ^ color(2) ^ color(3))) return null;
+    if (!compiled.has(key)) compiled.set(key, compileDeck(decks[key]));
+    const {sourceItems, weights, total, gadgets, cores} = compiled.get(key);
+    const bits = new Uint8Array(weights.length);
+
+    // Choose s=0, t=u. Then x=E0 XOR u (and similarly for y,z) solves
+    // the four W,E source forms. The ten ordinary points have private sources.
+    const u = color(4) ^ color(5) ^ color(6) ^ color(7);
+    const source = [color(1), color(2), color(3),
+                    color(5) ^ u, color(6) ^ u, color(7) ^ u, 0, u];
+    for (let i = 8; i < 18; i++) source.push(color(i));
+    sourceItems.forEach((item, i) => { bits[item] = source[i]; });
+
+    for (const {boundary, output, completions} of gadgets) {
+      bits[output] = boundary.reduce((parity, item) => parity ^ bits[item], 0);
+      const pattern = boundary.reduce((state, item, i) => state | (bits[item] << i), 0);
+      for (const item of completions.get(pattern)) bits[item] = 1;
+    }
+    for (const {row, slack} of cores) {
+      const count = row.reduce((sum, item) => sum + bits[item], 0);
+      if (count !== 1 && count !== 2) return null;
+      bits[slack] = 2 - count;
+    }
+    const selected = [];
+    let sum = 0n;
+    bits.forEach((chosen, item) => {
+      if (chosen) {
+        selected.push(item);
+        sum += weights[item];
+      }
+    });
+    if (sum * 2n !== total) throw new Error('Integer witness failed its exact sum check.');
+    return {selected, selectedSum: sum.toString(), otherSum: (total - sum).toString()};
+  }
+  return {verify};
+})();
+// The browser enumerates logical group assignments. Indexed subset verification
+// for the two controls uses the shuffled integer decks and construction hints.
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const fmt = value => value.toLocaleString('en-US');
+  const groupBlocks = [
+    ['Split block', [0, 1, 8, 9, 10, 11, 12, 13]],
+    ['Punctured block', [2, 3, 4, 14, 15, 16, 17]],
+    ['Detached triple', [5, 6, 7]]
+  ];
+  const descriptions = {
+    obstruction: 'The split Fano block forces A and B apart. The punctured block forces C and D together. The hidden equation connects those two blocks.',
+    twist: 'Only rows 8 and 9 change. Exchanging D and W in these two rows preserves each group’s degree and allows C and D to differ.',
+    cyclic: 'Only the first seven triples change. Consecutive triples (i, i+1, i+2) modulo seven replace the Fano triples (i, i+1, i+3), still splitting point zero into A and B. This allows A and B to agree.'
+  };
+  let key = 'obstruction';
+  let mask = 0;
+  let result;
+  const chips = [];
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function dot(value) {
+    const marker = element('i', 'dot ' + (value ? 'one' : 'zero'));
+    marker.setAttribute('aria-hidden', 'true');
+    return marker;
+  }
+  function buildGroups() {
+    for (const [name, indices] of groupBlocks) {
+      const block = element('div', 'group-block');
+      const title = element('span', 'field-caption', name);
+      const bar = element('div', 'chipbar');
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', name);
+      for (const index of indices) {
+        const chip = element('button', 'group-chip');
+        chip.type = 'button';
+        chip.append(dot(0), Siaars.labels[index]);
+        chip.addEventListener('click', () => {
+          mask ^= 1 << index;
+          renderColoring();
+        });
+        bar.append(chip);
+        chips[index] = chip;
+      }
+      block.append(title, bar);
+      byId('groups').append(block);
+    }
+  }
+  function drawRows(rows) {
+    const fragment = document.createDocumentFragment();
+    let mixedCount = 0;
+    rows.forEach((row, index) => {
+      const ok = Siaars.isMixed(mask, row);
+      if (ok) mixedCount++;
+      const line = element('div', 'constraint' + (ok ? '' : ' unmixed'));
+      const members = element('span', 'members');
+      for (const group of row) {
+        const value = Siaars.bit(mask, group);
+        const label = Siaars.labels[group];
+        const member = element('span', 'member');
+        member.append(dot(value), label);
+        member.title = label + ' = ' + value;
+        members.append(member);
+      }
+      line.setAttribute('role', 'img');
+      line.setAttribute('aria-label', 'Row ' + (index + 1) + '. ' +
+        row.map(i => Siaars.labels[i] + ' ' + Siaars.bit(mask, i)).join(', ') +
+        '. ' + (ok ? 'Mixed' : 'All one color'));
+      line.append(element('span', 'row-label', String(index + 1).padStart(2, '0')),
+                  members, element('span', 'row-icon', ok ? '✓' : '×'));
+      fragment.append(line);
+    });
+    byId('row-list').replaceChildren(fragment);
+    byId('row-count').textContent = mixedCount + '/14 mixed';
+    return mixedCount;
+  }
+  function renderColoring() {
+    chips.forEach((chip, index) => {
+      const value = Siaars.bit(mask, index);
+      chip.setAttribute('aria-pressed', String(Boolean(value)));
+      chip.setAttribute('aria-label', Siaars.labels[index] + ', bit ' + value + '. Flip color');
+      chip.firstChild.className = 'dot ' + (value ? 'one' : 'zero');
+    });
+    const mixed = drawRows(Siaars.cases[key].rows);
+    const parity = Siaars.parityOK(mask);
+    const enforced = byId('hidden-parity').checked;
+    const permitted = mixed === 14 && (!enforced || parity);
+    const left = Siaars.bit(mask, 0) ^ Siaars.bit(mask, 1);
+    const right = Siaars.bit(mask, 2) ^ Siaars.bit(mask, 3);
+    const status = byId('sample-status');
+    status.classList.toggle('warning', !permitted);
+    let title;
+    if (mixed < 14) title = 'Fails the triple test · ' + mixed + ' of 14 mixed';
+    else if (!enforced) title = 'Passes the visible rules · 14 of 14 mixed';
+    else if (parity) title = 'Attainable coloring · all checks pass';
+    else title = 'Rejected by hidden parity · 14 of 14 mixed';
+    const equation = 'A ⊕ B = ' + left + ' and C ⊕ D = ' + right + '. ';
+    status.replaceChildren(element('b', '', title), element('span', '', equation +
+      (enforced ? (parity ? 'The source equation holds.' : 'The source requires equal values.') : 'Parity is switched off.')));
+    const canLift = mixed === 14 && parity;
+    byId('check-witness').disabled = !canLift;
+    byId('witness-result').hidden = true;
+    byId('witness-result').replaceChildren();
+    byId('witness-info').textContent = canLift
+      ? 'This coloring passes both tests. Reconstruct a subset and compare both sums using the 74 original weights.'
+      : (key === 'obstruction'
+        ? 'No coloring on this deck can pass both tests. Select a matched control to inspect a real equal-sum split.'
+        : 'This sample fails at least one required check. Load an attainable coloring to inspect an equal-sum split.');
+  }
+  function renderCounts() {
+    const enforced = byId('hidden-parity').checked;
+    const count = (enforced ? result.attainable : result.free).length;
+    byId('active-rule').textContent = enforced ? 'Triples + source parity' : 'Triples only';
+    byId('active-count').textContent = fmt(count);
+    byId('count-caption').textContent = enforced
+      ? (count ? 'attainable mixed colorings. An equal-sum split exists.' : 'attainable mixed colorings. No equal-sum split exists.')
+      : 'mixed colorings under the visible rules. The integer decision requires the parity check.';
+    byId('total-count').textContent = fmt(result.total);
+    byId('free-count').textContent = fmt(result.free.length);
+    byId('image-count').textContent = fmt(result.attainable.length);
+  }
+  function runEnumeration() {
+    const start = performance.now();
+    result = Siaars.enumerate(key);
+    const elapsed = performance.now() - start;
+    byId('run-time').textContent = 'Completed in ' + elapsed.toFixed(1) + ' ms';
+    byId('load-match').disabled = result.attainable.length === 0;
+    renderCounts();
+  }
+  function nextMask(list) {
+    const next = list.find(candidate => candidate > mask);
+    return next === undefined ? list[0] : next;
+  }
+  function selectDeck(selected) {
+    key = selected;
+    byId('case-note').textContent = descriptions[key];
+    runEnumeration();
+    mask = result.attainable.length ? result.attainable[0] : result.free[0];
+    renderColoring();
+  }
+  function verifyWitness() {
+    const out = byId('witness-result');
+    out.replaceChildren();
+    out.hidden = false;
+    const witness = Witness.verify(key, mask);
+    if (!witness || witness.selectedSum !== witness.otherSum) {
+      out.textContent = 'The reconstructed subset failed verification.';
+      return;
+    }
+    out.append(element('b', '', 'Verified equal-sum partition'));
+    const sums = element('dl');
+    for (const [name, value] of [['Selected subset', witness.selectedSum], ['Remaining weights', witness.otherSum]]) {
+      const row = element('div');
+      const data = element('dd');
+      data.append(element('code', '', value));
+      row.append(element('dt', '', name), data);
+      sums.append(row);
+    }
+    const indices = element('details');
+    indices.append(element('summary', '', 'Inspect ' + witness.selected.length + ' selected indices (zero-based)'),
+                   element('code', '', witness.selected.join(', ')));
+    out.append(sums, indices, element('p', '', 'The construction hints map group colors to indexed items. The final check adds the original integers with exact arithmetic.'));
+  }
+  document.querySelectorAll('input[name="deck"]').forEach(input =>
+    input.addEventListener('change', () => selectDeck(input.value)));
+  byId('hidden-parity').addEventListener('change', () => { renderCounts(); renderColoring(); });
+  byId('rerun').addEventListener('click', runEnumeration);
+  byId('next-mixed').addEventListener('click', () => { mask = nextMask(result.free); renderColoring(); });
+  byId('load-match').addEventListener('click', () => { mask = nextMask(result.attainable); renderColoring(); });
+  byId('check-witness').addEventListener('click', verifyWitness);
+  buildGroups();
+  // Respect restored form state when a browser returns to the local file.
+  selectDeck(document.querySelector('input[name="deck"]:checked').value);
+})();
+</script></body></html>

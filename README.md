@@ -10,7 +10,9 @@ Across 183 constructed and archived inputs, SIAARS reduced generic SAT handoffs 
 
 [Read the paper (PDF)](research/siaars_rank_deficiency/paper/paper.pdf) · [Research overview and findings](research/siaars_rank_deficiency/README.md) · [Browse the code and inputs](research/siaars_rank_deficiency/experiment/) · [Download the replication package](research/siaars_rank_deficiency/downloads/SIAARS_Rank_Deficiency_Replication.zip)
 
-SIAARS stands for **Super Intelligence Assisted Algorithmic Route and Solver**. Earlier releases in this repository use the project's original name, QSP.
+SIAARS stands for **Super Intelligence Assisted Algorithmic Route and Solver**. Earlier releases use the name QSP. Its hybrid quantum–classical architecture inspects an optimization problem, selects a solver suited to its structure and returns evidence for checking the answer. Classical methods are the default. Quantum execution is available when the evidence supports an advantage and the run is authorized. In this CPU study, recognizing a hidden parity rule lets the router reject a misleading candidate or reconstruct an exact integer split. [How the router works](https://github.com/D33Ai/QSP/blob/main/docs/ARCHITECTURE.md)
+
+**Try the hidden parity experiment.** Open the downloaded HTML in a browser, flip group colors and switch on the source equation to see the obstruction move from 600 candidates to zero. Both matched controls let you reconstruct and verify a split of the original 74 weights. Enumeration and verification run offline. [Download the standalone lab](https://github.com/D33Ai/QSP-Benchmark-Research/raw/refs/heads/main/research/siaars_rank_deficiency/SIAARS_Hidden_Parity_Lab.html?download=1) · [View the HTML source](research/siaars_rank_deficiency/SIAARS_Hidden_Parity_Lab.html)
 
 ## QSP benchmark results and deterministic search experiments
 
