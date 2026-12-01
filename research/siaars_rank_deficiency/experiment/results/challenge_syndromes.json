@@ -1,0 +1,157 @@
+{
+  "codim1_cyclic_control": {
+    "status": "COUNT",
+    "groups": 18,
+    "deficit": 1,
+    "checks": [
+      "0x4a80"
+    ],
+    "free_group_colorings": 3240,
+    "attainable_group_colorings": 1680,
+    "components": [
+      {
+        "group_indices": [
+          0,
+          1,
+          2,
+          10,
+          11,
+          12,
+          14
+        ],
+        "local_counts": {
+          "0": 10
+        }
+      },
+      {
+        "group_indices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13
+        ],
+        "local_counts": {
+          "0": 28,
+          "1": 26
+        }
+      },
+      {
+        "group_indices": [
+          15,
+          16,
+          17
+        ],
+        "local_counts": {
+          "0": 6
+        }
+      }
+    ]
+  },
+  "codim1_obstruction": {
+    "status": "COUNT",
+    "groups": 18,
+    "deficit": 1,
+    "checks": [
+      "0x5024"
+    ],
+    "free_group_colorings": 600,
+    "attainable_group_colorings": 0,
+    "components": [
+      {
+        "group_indices": [
+          0,
+          1,
+          2,
+          6,
+          7,
+          10,
+          11,
+          14
+        ],
+        "local_counts": {
+          "1": 10
+        }
+      },
+      {
+        "group_indices": [
+          3,
+          4,
+          5,
+          8,
+          9,
+          12,
+          13
+        ],
+        "local_counts": {
+          "0": 10
+        }
+      },
+      {
+        "group_indices": [
+          15,
+          16,
+          17
+        ],
+        "local_counts": {
+          "0": 6
+        }
+      }
+    ]
+  },
+  "codim1_twist_control": {
+    "status": "COUNT",
+    "groups": 18,
+    "deficit": 1,
+    "checks": [
+      "0xc044"
+    ],
+    "free_group_colorings": 1320,
+    "attainable_group_colorings": 360,
+    "components": [
+      {
+        "group_indices": [
+          0,
+          1,
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
+        "local_counts": {
+          "0": 16,
+          "1": 6
+        }
+      },
+      {
+        "group_indices": [
+          3,
+          4,
+          5,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "local_counts": {
+          "1": 10
+        }
+      },
+      {
+        "group_indices": [
+          10,
+          11,
+          12
+        ],
+        "local_counts": {
+          "0": 6
+        }
+      }
+    ]
+  }
+}

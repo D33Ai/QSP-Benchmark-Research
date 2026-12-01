@@ -1,0 +1,110 @@
+{
+  "scope": "Constructed local pilot plus a one-pass publication replication on the same inputs.",
+  "frozen_input_files": 183,
+  "distinct_input_file_sha256": 183,
+  "unique_truth_counts": {
+    "YES": 134,
+    "NO": 49
+  },
+  "cold_observations": 2196,
+  "warm_observations": 2196,
+  "cold": {
+    "all": {
+      "cases": 183,
+      "generic_sat_handoffs": {
+        "previous": 57,
+        "candidate": 7
+      },
+      "geomean_speed_vs_previous": 1.113589
+    },
+    "archive": {
+      "cases": 127,
+      "generic_sat_handoffs": {
+        "previous": 11,
+        "candidate": 7
+      },
+      "geomean_speed_vs_previous": 1.014012
+    },
+    "new": {
+      "cases": 56,
+      "generic_sat_handoffs": {
+        "previous": 46,
+        "candidate": 0
+      },
+      "geomean_speed_vs_previous": 1.377165
+    }
+  },
+  "warm": {
+    "all": {
+      "cases": 183,
+      "generic_sat_handoffs": {
+        "previous": 57,
+        "candidate": 7
+      },
+      "geomean_speed_vs_previous": 1.561379
+    },
+    "archive": {
+      "cases": 127,
+      "generic_sat_handoffs": {
+        "previous": 11,
+        "candidate": 7
+      },
+      "geomean_speed_vs_previous": 1.047262
+    },
+    "new": {
+      "cases": 56,
+      "generic_sat_handoffs": {
+        "previous": 46,
+        "candidate": 0
+      },
+      "geomean_speed_vs_previous": 3.862554
+    }
+  },
+  "parser": {
+    "RECOGNIZED": {
+      "inputs": 166,
+      "median_case_ns": 382829.0
+    },
+    "UNSUPPORTED": {
+      "inputs": 17,
+      "median_case_ns": 20915
+    }
+  },
+  "challenge": {
+    "codim1_cyclic_control": {
+      "attainable_colorings": 1680,
+      "free_colorings": 3240,
+      "groups": 18,
+      "mode": "integer_sum",
+      "rank": 17,
+      "relaxation": "YES",
+      "truth": "YES"
+    },
+    "codim1_obstruction": {
+      "attainable_colorings": 0,
+      "free_colorings": 600,
+      "groups": 18,
+      "mode": "exhaustive_image",
+      "rank": 17,
+      "relaxation": "YES",
+      "truth": "NO"
+    },
+    "codim1_twist_control": {
+      "attainable_colorings": 360,
+      "free_colorings": 1320,
+      "groups": 18,
+      "mode": "integer_sum",
+      "rank": 17,
+      "relaxation": "YES",
+      "truth": "YES"
+    }
+  },
+  "dated_live_replication": {
+    "date": "2026-12-01",
+    "observations": 366,
+    "verified_raw_integer_witnesses": 268,
+    "python": "3.12.16",
+    "z3": "4.13.3.0"
+  },
+  "external_blinded_validation": false
+}

@@ -1,4 +1,18 @@
-# QSP benchmark results and deterministic search experiments
+# SIAARS research on solver routing and hidden parity
+
+**Latest paper for technical review · December 1, 2026**
+
+### Hidden Parity Beyond the Fano Family: Rank-Aware Solver Routing for Sparse Integer Partition
+
+**Goal.** Can a solver look at a list of integers, spot hidden parity rules, and use those rules to decide whether the list splits into two equal sums? Kellar A. Moore and Troy Hamner (D33 AI) test when that shortcut works, how to verify the answer, and when it is faster to call a general solver.
+
+Across 183 constructed and archived inputs, SIAARS reduced generic SAT handoffs from 57 to 7. The previous router, the new router and direct Z3 agreed on all 183 decisions. One 74-weight example explains why checking the hidden rules matters: 600 locally valid assignments all violate the same parity equation.
+
+[Read the paper (PDF)](research/siaars_rank_deficiency/paper/paper.pdf) · [Research overview and findings](research/siaars_rank_deficiency/README.md) · [Browse the code and inputs](research/siaars_rank_deficiency/experiment/) · [Download the replication package](research/siaars_rank_deficiency/downloads/SIAARS_Rank_Deficiency_Replication.zip)
+
+SIAARS stands for **Super Intelligence Assisted Algorithmic Route and Solver**. Earlier releases in this repository use the project's original name, QSP.
+
+## QSP benchmark results and deterministic search experiments
 
 **QSP found the verified optimum on all 12 benchmark instances on November 25, 2026, up from 8 of 12 for the version available July 28.** Across the eight instances both versions solved correctly, the geometric mean speedup was **59.25×**. The largest gain was a 20-variable integer QUBO, from **1,224.42 ms to 1.71 ms**. Both revisions ran on the same classical CPU. [Download the one-page findings (PDF)](QSP_120_Day_Findings.pdf)
 

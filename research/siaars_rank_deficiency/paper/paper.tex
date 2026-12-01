@@ -1,0 +1,159 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.98in,right=.98in,top=.82in,bottom=.8in,headheight=14pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{15364A}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Hidden Parity Beyond the Fano Family: Rank-Aware Solver Routing for Sparse Integer Partition},pdfauthor={Kellar A. Moore and Troy Hamner}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Hidden Parity Beyond the Fano Family}\rhead{\small Moore and Hamner}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.43em}\setlength{\emergencystretch}{1.8em}
+\newcommand{\NAE}{\operatorname{NAE}}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\img}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\aside}[1]{\textbf{#1.}\enspace}
+\newcommand{\tabtitle}[1]{\par\smallskip{\small #1}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small D33 AI \quad $\cdot$ \quad Research preprint for technical review \quad $\cdot$ \quad December 1, 2026}\par\vspace{.65em}
+{\LARGE\bfseries Hidden Parity Beyond the Fano Family}\par
+{\Large Rank-Aware Solver Routing for Sparse Integer Partition}\par\vspace{.65em}
+{\large Kellar A. Moore \qquad Troy Hamner}\par
+{\small D33 AI}
+\end{center}
+\begin{abstract}
+Can a list of integers be split into two groups with the same sum? Sparse digit patterns expose hidden binary constraints, but multiple recovered variables can depend on the same original choice. A frozen recognizer accepted all 14 inputs from eight rewired core constructions in an exploratory transfer test. We then studied dependence directly. We construct a 74-weight instance with 600 locally valid assignments, all excluded by one parity equation. A degree-preserving edit admits 360 attainable assignments. We derive an exact grouped-count bound of $O(2^{d+k}\operatorname{poly}(L))$ on recognized layouts, with parity deficit $d$, largest residual component size $k$, and binary input length $L$. On 183 inputs, two guarded structural routines reduced generic SAT handoffs from 57 to 7. Both routers and direct Z3 agreed on all 134 YES and 49 NO cases. Matched speedups over the preceding router were $1.11\times$ cold and $1.56\times$ warm. Most new cases stress different encodings of known cores. Individual decisions were independently checked; external blinded validation remains open.
+\end{abstract}
+
+\section{Introduction}
+A partition is easy to verify once someone supplies the item indices. Finding it can require a large search. A structural solver tries to recover a smaller puzzle from the integers. Its usefulness depends on whether that puzzle still describes the original choices. Can recognition transfer to unfamiliar layouts? Can it save work when several apparent choices are coupled?
+
+\aside{In plain language} Imagine sorting weights into two boxes. The recognizer finds groups of three switch readings. Every group needs both an on and an off. Some readings come from the same underlying switches. In our 74-weight example, two readings must differ, two others must match, and the wiring requires an even number of all four to be on. Those three requirements cannot coexist. There are 600 ways to pass the group tests alone, and no way to divide the actual weights equally.
+
+\aside{Contributions} We identify a one-equation obstruction and matched positive controls, derive a parameterized count, and evaluate a deterministic algorithm selector called SIAARS (Super Intelligence Assisted Algorithmic Route and Solver). The study measures explicit algorithm selection and exact decisions. It uses no trained model. We distinguish transfer to new topologies from transfer across representations of known ones.
+
+\newpage
+\section{Problem, prior work and routing method}
+\aside{Input model} The input is a list of indexed positive integers $w_1,\ldots,w_n$. A witness is a set $S$ of distinct indices with $2\sum_{i\in S}w_i=\sum_i w_i$. Repeated weights keep their identities. Each benchmark weight is a sum of at most three distinct powers of eight. At most four items use any digit, so adding either side generates no carry. A frequency-four digit requires exactly two of its four items on each side.
+
+\aside{Frozen recognizer} The parser finds digit rows, slack items and chains of four-row parity gadgets. On an accepted layout it derives three-port rows $H$ and a binary matrix $A$. If $x$ encodes which three-digit source items are selected, the group readings are $y=Ax$ over $\F$. A row $(a,b,c)$ accepts unless all three group readings agree. The local completion property of the original encoding~\cite{moore} gives
+\begin{equation}
+ \text{equal partition exists}\quad\Longleftrightarrow\quad
+ \exists\, y\in \img A \quad \bigwedge_{(a,b,c)\in H}\NAE(y_a,y_b,y_c).
+ \label{eq:core}
+\end{equation}
+There are $d=g-\rank(A)$ independent relations on $g$ groups. Dropping the image condition gives the \emph{free colorings}. An \emph{attainable coloring} also satisfies that condition. Several indexed partitions can realize the same coloring.
+
+\aside{Related work} Moore and Hamner~\cite{moore} recovered seven hidden parity variables from a 658-weight Fano construction and established a minimum of 234,881,024 entries for a restricted one-line conflict cover. The bound applies to that certificate format. Its 36 recognition tests used two constructed families. Its 12 Z3 decisions used inputs from the same generator. A separate affine reference~\cite{affine} counts indexed subsets through enumeration of quartet-constraint subsets. Monotone NAE with exactly three distinct variables per clause and at most three occurrences per variable admits polynomial-time decision~\cite{nae,ipec}. Equation~\eqref{eq:core} additionally requires the coloring to lift to source variables.
+
+\aside{Two new routes} The baseline tries bounded raw-row search, certified gadget contraction, applicable full-rank routines and generic SAT. On the explicit rank-dependent handoff, the candidate first cancels a common source flip within each triple. For row forms $a,b,c$, their bitwise majority $h$ yields $(a+h,b+h,c+h)$ with identical NAE truth on every source assignment. Pool the normalized forms in $B$ and form a matrix $U$ of connected-component indicators. If $[B\;U]$ spans the group space, every coloring lifts up to component-wide complements, which preserve NAE. The route checks the rank condition and verifies a YES on the original weights. Using the bounded-occurrence theorem requires a degree check even for the empty normalized support.
+
+If normalization defers, the second route searches attainable assignments. For a row it branches on disjoint cases $a(x)\ne b(x)$, or $a(x)=b(x)$ and $a(x)\ne c(x)$. Elimination discards inconsistent branches. A completed refutation can be replayed. Limits of 4,096 nodes and depth 192 permit handoff to generic SAT. The generic arm uses Boolean Z3~\cite{z3} on the equivalent raw-digit constraints.
+
+\newpage
+\section{A sharp obstruction at one missing parity dimension}
+\aside{Proposition 1} There is a recognized 74-weight input with 18 groups, rank 17, 600 free colorings and zero attainable colorings. A degree-preserving edit changes its partition decision to YES.
+
+\aside{Construction and proof} The seven Fano triples have no proper two-coloring. Each pair of points occurs on one line, and seven mixed lines would contribute seven monochromatic pairs. Any division of seven points into two colors has at least $\binom{3}{2}+\binom{4}{2}=9$ such pairs. In one component, split a Fano point into $A$ on one line and $B$ on two other lines. A proper coloring must have $A\ne B$, since identifying them restores the Fano plane. In a second component, delete one Fano line through $C,D,W$. The three exposed points must have the same color, or restoring the line would give a Fano coloring. Add a disjoint mixed triple.
+
+Use $p+q+r,p,q,r$ as the source forms of $A,B,C,D$. The remaining 14 groups have 14 independent degrees of freedom. The sole relation on the 18 groups conflicts with the row constraints:
+\[
+ \underbrace{A\oplus B = 1,\quad C\oplus D = 0}_{\text{all locally mixed rows}}
+ \qquad\qquad
+ \underbrace{A\oplus B\oplus C\oplus D = 0}_{\text{attainable group readings}} .
+\]
+The first pair implies a parity of one. The split component, punctured component and disjoint triple admit 10, 10 and 6 colorings by enumeration. Multiplication gives 600. The physical encoding uses 18 source items, 14 core slacks and 42 items in six width-three gadgets. All 38 occupied digit rows have frequency four. The release includes every integer and the rank calculation. Deficit one is the smallest possible positive deficit. Minimality of the item count remains open.
+
+\tabtitle{\textbf{Table 1.} Matched controls. Counts are group colorings, with complements distinct. Each input has 74 weights and rank 17 on 18 groups.}
+\begin{center}\begin{tabular}{lrrc}\toprule
+Input construction & Free & Attainable & Decision\\\midrule
+Split and punctured Fano components & 600 & 0 & NO\\
+Exchange two incidences in the punctured block & 1,320 & 360 & YES\\
+Replace the split block by cyclic triples & 3,240 & 1,680 & YES\\\bottomrule
+\end{tabular}\end{center}
+In the first control the changed block permits $C\ne D$. Row sizes and all group degrees survive the edit. Both controls have verified integer witnesses. These challenges deliberately reuse Fano-derived structure.
+
+\aside{An infinite family} Replace an ordinary degree-three singleton with a punctured-Fano equality gadget. Its three boundary values must agree and either common value has five interior completions. Each insertion adds six independent groups and twelve weights, leaving the relation on $A,B,C,D$ intact. At depth $t$ there are $74+12t$ weights, $18+6t$ groups, rank $17+6t$, and exactly $600\cdot5^t$ free colorings. None is attainable. Fresh ordinary interior points allow the substitution to continue indefinitely.
+
+\newpage
+\section{An exact count after certified reductions}
+\aside{Theorem 2} Let $L$ be the binary input length of a recognized instance and let $d$ be its raw parity deficit. Fix a polynomial-time sequence of legal six-row equality-gadget contractions and let $k$ be the largest number of groups in any residual connected component. The number of attainable group colorings is computable in $O(2^{d+k}\operatorname{poly}(L))$ bit operations.
+
+\aside{Proof} Each physical three-digit source occurs exactly three times. The parser traces each occurrence to one core-row port. If a group occurs three times, every source in its support spends all three occurrences there. Its column in $A$ is a unit vector for that group. A parity relation must vanish on this column, so it has zero coefficient on that group. Every label touched by a legal six-row gadget has total degree three. Contracting its equal terminals and forgetting its private interior gives a free, degree-three representative. Degrees of all other groups are preserved. Induction therefore permits each contraction regardless of the remaining parity dependencies. The local truth table gives five completions per terminal color. If there are $s$ contractions, multiply the final count by $5^s$.
+
+On the remaining labels choose a binary parity-check matrix $D$ with $d$ independent rows defining the image condition. For a coloring $y$, character orthogonality gives
+\[
+ {\bf 1}[Dy=0]=2^{-d}\sum_{q\in\F^d}(-1)^{q^\top Dy}.
+\]
+Indeed, if $Dy\ne0$, pairing each $q$ with $q+e_i$ for a nonzero coordinate $i$ cancels every term. For fixed $q$ the sign factors over residual components $C$. Consequently the grouped count is
+\[
+ \frac{5^s}{2^d}\sum_{q\in\F^d}\;\prod_C
+ \sum_{\substack{u\in\F^{|C|}\\u\text{ mixed on every row of }C}}
+       (-1)^{q^\top D_Cu}.
+\]
+Gaussian elimination is polynomial in $L$. Each inner enumeration costs at most $2^k\operatorname{poly}(L)$, and each signed count has polynomially many bits. The outer sum has $2^d$ terms. The displayed complexity follows. Testing whether the count is positive decides the partition instance. The code reports a deferral if a configured resource limit is exceeded.
+
+\aside{What the bound explains} At fixed $d$ and $k$, the problem on these layouts is polynomial in the input length. The same follows if $d+k=O(\log L)$ under a polynomial-time reduction sequence. The obstruction in Section 3 has $d=1$. Conversely, masking every port of a row of a connected cubic core by the same two private source bits yields a family with $d=m+1$ for $m$ rows. Canceling the common flip restores the original core. To see the rank, write each form as the sum of its point variable and its row mask. This is the edge-evaluation map on the connected point-row incidence graph. Its kernel is the constant assignment. There are $3m$ edges, $2m$ effective variables, and rank $2m-1$. Raw deficit alone consequently predicts neither feasibility nor search cost. The supplementary theory supplies the general signed-contraction proof for abstract constraints.
+
+\newpage
+\section{Experimental design and recognition transfer}\label{sec:pilot}
+\aside{First study: 43-input frozen-recognizer pilot} We preserved the published parser and solver. A separate constructor wrote opaque indexed weights from rewired cubic triple systems, unequal path lengths, overlapping supports, controlled near misses and arithmetic controls. The 14 rewired inputs used eight size-seed pairs. Their cores have a pair-multiplicity invariant distinguishing them from the vertex-transitive published Fano and cyclic cores. All 14 inputs were recognized and solved. Across 24 deliberately template-compatible out-of-family cases, the frozen parser accepted all 24 and the solver decided 21 within one second. All six constructed near misses were declined, including degree-preserving internal-edge swaps. The wider roster also includes supported historical controls and other unsupported inputs.
+
+\tabtitle{\textbf{Table 2.} Historical 43-input comparison, one second per fresh process. Unsupported and timeout are separate outcomes. Counts are distinct inputs per arm.}
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Method & YES & NO & Unsupported & Timeout & Decided\\\midrule
+Frozen parser and solver & 20 & 5 & 15 & 3 & 25\\
+Direct Boolean Z3 & 30 & 13 & 0 & 0 & 43\\
+Exact affine subset counter & 13 & 6 & 0 & 24 & 19\\
+Frozen solver with SAT on rejection & 30 & 10 & 0 & 3 & 40\\\bottomrule
+\end{tabular}\end{center}
+The reference counter computes the stronger indexed count. Its YES witnesses were checked outside its timer. For $[1,9,8,1,8,1,8]$, exhaustive enumeration of $2^7$ indexed subsets gives 18 equal-partition subsets, counting complements separately. On the full roster, the median recognition-only times were 0.567 ms on accepted inputs and 0.030 ms on rejected ones. Two width-one NO cases at ranks 19 and 25 timed out in the subsequent frozen search. This motivated protecting the generic solver's budget.
+
+\aside{Primary routing study: 183 inputs} The roster contained 127 archived inputs and 56 additions. Of the additions, 38 were encodings of individual Fano or seven-cycle cores, eight combined such components, eight used larger cyclic cores, and two were unsupported. Thus 54 of the 56 principally test transfer across representations and sizes of known constructions. The 43- and 183-input cohorts overlap. Their denominators are reported separately.
+
+\aside{Clocks and comparators} The primary test ran serially on one logical CPU of an Intel Xeon Platinum 8573C with Python 3.12.14 and Z3 4.13.3. Four arms received the same one-second wall limit over three fresh-process repetitions per input: previous router, candidate, direct Z3 and the standalone rank-search diagnostic. Input/repetition order was shuffled and the arm order rotated. The supervisor charged launch, parsing, solving and response. This yielded 2,196 cold observations. A separate warm study compared the two complete routers using persistent workers, one warmup per case and arm, and six counterbalanced pairs per case, producing another 2,196 observations. For each input, divide the previous median runtime by the candidate median. Tables report geometric means of these ratios, giving each input equal weight. Raw ledgers include all per-input regressions.
+
+\newpage
+\section{Results}
+\tabtitle{\textbf{Table 3.} Candidate relative to the preceding SIAARS sparse router. Handoffs count inputs using generic SAT. Parent and subset rows overlap. Speedups are matched geometric means.}
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Cohort & Inputs & Handoffs, old $\to$ new & Cold & Warm\\\midrule
+All primary inputs & 183 & $57\to7$ & $1.11\times$ & $1.56\times$\\
+Archived inputs & 127 & $11\to7$ & $1.01\times$ & $1.05\times$\\
+New primary inputs & 56 & $46\to0$ & $1.38\times$ & $3.86\times$\\
+Inputs that switched routes & 50 & $50\to0$ & $1.48\times$ & $5.08\times$\\\bottomrule
+\end{tabular}\end{center}
+
+The three complete arms decided all 183 primary inputs, with 134 YES and 49 NO. The common-flip route decided 36 cases and the affine search decided 14 at the previous SAT handoff. All 50 were faster under both clocks. Including the 133 cases that retained their route, the candidate was faster on 109/183 cold and 122/183 warm. Relative to direct Z3 the candidate achieved $1.36\times$ cold. A separate parser-only probe accepted 166 cases at a median 0.383 ms and declined 17 at 0.021 ms (five warm calls per input, median of input medians). The full router can still decide a rejected input by other methods.
+
+\begin{center}\includegraphics[width=.96\linewidth]{../figures/route_speedups.pdf}\end{center}
+{\small\textbf{Figure 1.} Empirical cumulative distributions of individual speed ratios. Each step is one primary input within its cohort. The vertical dotted line marks equality. Cases on the left took longer with the candidate.}
+
+\aside{Independent checks} Every returned YES witness was tested by summing the original indexed weights. The 49 NO truths had independent evidence from 17 image enumerations, 12 triangle cancellations, 11 difference-component calculations, five raw proofs, three motif proofs and one archived refutation. Sixteen new NO inputs admit a free coloring. Independent checks here establish the decisions on the supplied cases. They do not measure sampling independence.
+
+\aside{Post-design stress tests} On the three cases in Table 1 the candidate averaged $0.93\times$ cold relative to the preceding router. On the separate depth ladder $t=0,1,2,4,8,16,32$, the candidate and Z3 each returned NO in all 21 calls per arm. At 458 weights ($t=32$), both rejected an instance with $600\cdot5^{32}>10^{25}$ free colorings. Median times at that endpoint were 76.7 ms for the candidate and 79.5 ms for Z3. The ladder grows one preserved obstruction. Its timings describe this construction.
+
+\newpage\small
+\section{Discussion and limitations}
+The improvement came from checking which apparent choices the source integers can realize before handing a case to SAT. The performance split in Table 3 reflects that change: all 50 switched cases improved, while the archived cohort as a whole changed little. The negative three-case comparison also matters. A small challenge can test soundness sharply without providing a stable speed ranking.
+
+The experimental unit is an input, and multiple inputs share underlying cores. Raw weights were the only data supplied to the timed solvers. Local design locks and independent arithmetic checks aid replication. The constructors and routes were developed within one research effort. A blinded evaluation would require another team to commit independent generators and hidden labels, run the frozen package under the published clock and score all outcomes, including refusals and timeouts. Generalization to arbitrary sparse inputs remains unmeasured. Measurements on one host with short deadlines also depend on process launch, library loading, code paths and chosen encodings.
+
+\aside{Implications for P versus NP} Theorem 2 isolates two concrete sources of exponential cost, including the size of the largest component left after reduction. The result covers the inputs for which the recognizer and reduction hypotheses hold. A claim about all instances of an NP-complete problem would also need a complete algorithm, a correctness proof on every input and a polynomial worst-case bound in binary input length. Neither the parameter bound nor the timing evidence supplies that extension. Testing independently constructed large connected residuals, including instances rejected by the parser, would directly probe the present boundary.
+
+\section{Artifact and reproducibility}
+Extract the replication archive, enter \texttt{experiment/}, and run \texttt{python3 -B verify\_release.py} with assertions enabled. The standard-library replay verifies hashes, regenerates the fresh inputs, checks certificates and witnesses and reconstructs timing summaries. To inspect the counterexample directly, run:
+\begin{quote}\small\ttfamily
+python3 solve.py data/challenge/inputs/codim1\_obstruction.json\\
+python3 solve.py data/ladder/inputs/depth\_32.json --method count
+\end{quote}\vspace{-.4em}
+The \texttt{results/} directory contains the protocols and timing ledgers. \texttt{THEORY.md} gives detailed proofs, and \texttt{CHALLENGE.md} documents the controls. Native Z3 is required for fresh generic-SAT timings. A December 1 publication check ran the candidate and direct Z3 once per primary input with a one-second limit. All 366 answers agreed with the established truths, and all 268 fresh YES witnesses passed the integer check. Speed ratios in Table 3 use the original measurements.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{moore} K. A. Moore and T. Hamner. \emph{Hidden Parity in Sparse Integer Partition}. D33 AI technical preprint, November 2026. \href{https://github.com/D33Ai/QSP-Benchmark-Research/blob/9a6c742046ae0a1a564747a8d42bf26d102f6237/research/hidden_parity/manuscript.md}{Versioned manuscript}.
+\bibitem{affine} D33 AI. \emph{Exact affine counter for three-bit partition}. Research reference implementation. \href{https://github.com/D33Ai/QSP-Benchmark-Research/blob/main/research/three_bit_partition/affine_count.py}{Source code}.
+\bibitem{nae} S. Porschen, B. Randerath and E. Speckenmeyer. Linear time algorithms for some not-all-equal satisfiability problems. SAT 2003, LNCS 2919, pp. 172--187. \href{https://doi.org/10.1007/978-3-540-24605-3_14}{DOI}.
+\bibitem{ipec} T. Horiyama, Y. Okura, K. Seto and J. Teruyama. Exact algorithms and hardness result for the Boolean connectivity problem of $k$-Horn formulas. IPEC 2025, Sect. 5. \href{https://doi.org/10.4230/LIPIcs.IPEC.2025.25}{DOI}.
+\bibitem{z3} L. de Moura and N. Bj{\o}rner. Z3: An efficient SMT solver. TACAS 2008, pp. 337--340. \href{https://doi.org/10.1007/978-3-540-78800-3_24}{DOI}.
+\end{thebibliography}
+\end{document}

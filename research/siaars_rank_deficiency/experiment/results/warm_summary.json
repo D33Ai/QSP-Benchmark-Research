@@ -1,0 +1,63 @@
+{
+  "calls": 2196,
+  "statuses": {
+    "YES": 1608,
+    "NO": 588
+  },
+  "all": {
+    "cases": 183,
+    "matched": 183,
+    "faster": 122,
+    "geomean": 1.5613789019987199,
+    "previous_sum_ms": 2170.9540054999998,
+    "candidate_sum_ms": 1017.942663
+  },
+  "new": {
+    "cases": 56,
+    "matched": 56,
+    "faster": 54,
+    "geomean": 3.862554318165158,
+    "previous_sum_ms": 1396.2639139999999,
+    "candidate_sum_ms": 283.8636365
+  },
+  "archive": {
+    "cases": 127,
+    "matched": 127,
+    "faster": 68,
+    "geomean": 1.047262259523304,
+    "previous_sum_ms": 774.6900915,
+    "candidate_sum_ms": 734.0790265
+  },
+  "changed": {
+    "cases": 50,
+    "matched": 50,
+    "faster": 50,
+    "geomean": 5.078314127564015,
+    "previous_sum_ms": 1455.538344,
+    "candidate_sum_ms": 288.444108
+  },
+  "unchanged": {
+    "cases": 133,
+    "matched": 133,
+    "faster": 72,
+    "geomean": 1.0021845070965012,
+    "previous_sum_ms": 715.4156615,
+    "candidate_sum_ms": 729.498555
+  },
+  "gauge": {
+    "cases": 36,
+    "matched": 36,
+    "faster": 36,
+    "geomean": 5.081540972152887,
+    "previous_sum_ms": 1262.281426,
+    "candidate_sum_ms": 248.1024745
+  },
+  "rank": {
+    "cases": 14,
+    "matched": 14,
+    "faster": 14,
+    "geomean": 5.070025933142005,
+    "previous_sum_ms": 193.256918,
+    "candidate_sum_ms": 40.3416335
+  }
+}

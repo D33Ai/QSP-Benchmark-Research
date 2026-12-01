@@ -1,0 +1,22 @@
+{
+  "arms": [
+    "previous",
+    "candidate",
+    "sat",
+    "rank"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "deadline_ns": 1000000000,
+  "input_digests": {
+    "codim1_cyclic_control": "28ae56be9dd4a76dfe4bd5542d1ce67b22a4abe80078b722a5dc3f9e46a72c70",
+    "codim1_obstruction": "d57d1796e0896eb09f4ec1fab25c173126ab26dea1c9b3ec2c78961b06988c26",
+    "codim1_twist_control": "731f23e90e98a087ade53a55480754be237529556e3888ba260e012340a7d44a"
+  },
+  "inputs": 3,
+  "pinned_cpu": 0,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "repeats": 3,
+  "seed": 20261130711,
+  "z3": "4.13.3.0"
+}

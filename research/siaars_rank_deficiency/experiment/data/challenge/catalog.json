@@ -1,0 +1,44 @@
+[
+  {
+    "id": "codim1_obstruction",
+    "family": "postdesign_codimension_one",
+    "truth": "NO",
+    "free_truth": "YES",
+    "groups": 18,
+    "rank": 17,
+    "codim": 1,
+    "n": 74,
+    "sha256": "d57d1796e0896eb09f4ec1fab25c173126ab26dea1c9b3ec2c78961b06988c26",
+    "free_count": 600,
+    "liftable_group_count": 0,
+    "seed": 509120
+  },
+  {
+    "id": "codim1_twist_control",
+    "family": "postdesign_codimension_one",
+    "truth": "YES",
+    "free_truth": "YES",
+    "groups": 18,
+    "rank": 17,
+    "codim": 1,
+    "n": 74,
+    "sha256": "731f23e90e98a087ade53a55480754be237529556e3888ba260e012340a7d44a",
+    "free_count": 1320,
+    "liftable_group_count": 360,
+    "seed": 509121
+  },
+  {
+    "id": "codim1_cyclic_control",
+    "family": "postdesign_codimension_one",
+    "truth": "YES",
+    "free_truth": "YES",
+    "groups": 18,
+    "rank": 17,
+    "codim": 1,
+    "n": 74,
+    "sha256": "28ae56be9dd4a76dfe4bd5542d1ce67b22a4abe80078b722a5dc3f9e46a72c70",
+    "free_count": 3240,
+    "liftable_group_count": 1680,
+    "seed": 509122
+  }
+]

@@ -1,0 +1,271 @@
+{
+  "seed": 11093678,
+  "raw_ladder": [
+    {
+      "depth": 0,
+      "free": 600,
+      "attainable": 0,
+      "contractions": 0,
+      "neutral": 0,
+      "residual_max_component": 8
+    },
+    {
+      "depth": 1,
+      "free": 3000,
+      "attainable": 0,
+      "contractions": 1,
+      "neutral": 1,
+      "residual_max_component": 8
+    },
+    {
+      "depth": 2,
+      "free": 15000,
+      "attainable": 0,
+      "contractions": 2,
+      "neutral": 2,
+      "residual_max_component": 8
+    },
+    {
+      "depth": 4,
+      "free": 375000,
+      "attainable": 0,
+      "contractions": 4,
+      "neutral": 4,
+      "residual_max_component": 8
+    },
+    {
+      "depth": 8,
+      "free": 234375000,
+      "attainable": 0,
+      "contractions": 8,
+      "neutral": 8,
+      "residual_max_component": 8
+    },
+    {
+      "depth": 16,
+      "free": 91552734375000,
+      "attainable": 0,
+      "contractions": 16,
+      "neutral": 16,
+      "residual_max_component": 8
+    },
+    {
+      "depth": 32,
+      "free": 13969838619232177734375000,
+      "attainable": 0,
+      "contractions": 32,
+      "neutral": 32,
+      "residual_max_component": 8
+    }
+  ],
+  "physical_invariant": {
+    "deck_observations": 193,
+    "unsupported": 17,
+    "recognized": 176,
+    "neutral_steps_checked": 469
+  },
+  "counts": {
+    "all_nonzero_single_checks_on_ten_groups": 1023,
+    "oracle_comparisons": 1207,
+    "raw_group_cube_crosschecks": 8,
+    "generated_graphs": 24,
+    "nested_parallel_or_mixed": 180,
+    "cross_component_and_redundant_checks": 4,
+    "raw_ladder_comparisons": 7
+  },
+  "families": [
+    {
+      "base": "cube",
+      "depth": 0,
+      "mode": "nested_interiors",
+      "n": 4,
+      "free": 6,
+      "constraints_tested": 5
+    },
+    {
+      "base": "cube",
+      "depth": 0,
+      "mode": "nested_terminals",
+      "n": 4,
+      "free": 6,
+      "constraints_tested": 5
+    },
+    {
+      "base": "cube",
+      "depth": 0,
+      "mode": "parallel",
+      "n": 4,
+      "free": 6,
+      "constraints_tested": 5
+    },
+    {
+      "base": "cube",
+      "depth": 0,
+      "mode": "mixed",
+      "n": 4,
+      "free": 6,
+      "constraints_tested": 5
+    },
+    {
+      "base": "cube",
+      "depth": 2,
+      "mode": "nested_interiors",
+      "n": 16,
+      "free": 150,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 2,
+      "mode": "nested_terminals",
+      "n": 16,
+      "free": 150,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 2,
+      "mode": "parallel",
+      "n": 16,
+      "free": 150,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 2,
+      "mode": "mixed",
+      "n": 16,
+      "free": 150,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 5,
+      "mode": "nested_interiors",
+      "n": 34,
+      "free": 18750,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 5,
+      "mode": "nested_terminals",
+      "n": 34,
+      "free": 18750,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 5,
+      "mode": "parallel",
+      "n": 34,
+      "free": 18750,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cube",
+      "depth": 5,
+      "mode": "mixed",
+      "n": 34,
+      "free": 18750,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 2,
+      "mode": "nested_interiors",
+      "n": 19,
+      "free": 700,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 2,
+      "mode": "nested_terminals",
+      "n": 19,
+      "free": 700,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 2,
+      "mode": "parallel",
+      "n": 19,
+      "free": 700,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 2,
+      "mode": "mixed",
+      "n": 19,
+      "free": 700,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 4,
+      "mode": "nested_interiors",
+      "n": 31,
+      "free": 17500,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 4,
+      "mode": "nested_terminals",
+      "n": 31,
+      "free": 17500,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 4,
+      "mode": "parallel",
+      "n": 31,
+      "free": 17500,
+      "constraints_tested": 8
+    },
+    {
+      "base": "cycle",
+      "depth": 4,
+      "mode": "mixed",
+      "n": 31,
+      "free": 17500,
+      "constraints_tested": 8
+    },
+    {
+      "base": "fano",
+      "depth": 3,
+      "mode": "nested_interiors",
+      "n": 25,
+      "free": 0,
+      "constraints_tested": 8
+    },
+    {
+      "base": "fano",
+      "depth": 3,
+      "mode": "nested_terminals",
+      "n": 25,
+      "free": 0,
+      "constraints_tested": 8
+    },
+    {
+      "base": "fano",
+      "depth": 3,
+      "mode": "parallel",
+      "n": 25,
+      "free": 0,
+      "constraints_tested": 8
+    },
+    {
+      "base": "fano",
+      "depth": 3,
+      "mode": "mixed",
+      "n": 25,
+      "free": 0,
+      "constraints_tested": 8
+    }
+  ],
+  "expected_values_digest": "baa0e24d2755010e05a171337c0dfeac82b41cc72a3b10ac4f92a47ae59ce248"
+}

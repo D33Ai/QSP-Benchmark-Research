@@ -1,0 +1,4 @@
+id,cohort,family,declared_truth,relaxed_truth,previous_status,previous_path,previous_ms,candidate_status,candidate_path,candidate_ms,sat_status,sat_path,sat_ms,rank_status,rank_path,rank_ms
+codim1_cyclic_control,new,,,,YES,row_search,51.058544,YES,row_search,47.599689,YES,sat,61.343444,YES,,34.636289
+codim1_obstruction,new,,,,NO,sat_fallback,71.970226,NO,rank,59.984277,NO,sat,63.061333,NO,,36.148635
+codim1_twist_control,new,,,,YES,row_search,55.705816,YES,row_search,89.771719,YES,sat,93.13592,YES,,37.550673

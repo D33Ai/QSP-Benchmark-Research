@@ -1,0 +1,10 @@
+{
+  "affine_cases_YES": 244,
+  "affine_cases_NO": 76,
+  "equation_system_controls": 60,
+  "zero_cap_deferrals": 4,
+  "scope_guards": 2,
+  "renumbered_contracted_NO_proofs": 10,
+  "partial_tree_deferrals": 10,
+  "rejected_corrupt_proofs": 50
+}

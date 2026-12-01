@@ -1,0 +1,15 @@
+{
+  "commit": "9a6c742046ae0a1a564747a8d42bf26d102f6237",
+  "files": {
+    "frozen/study.py": {
+      "git_blob_sha1": "d5112b37cdd6a5e8ff8a5bf89cc9580a1c367b72",
+      "sha256": "33bb69dc56d9d9c02a8d200c602abdb866ddbcde382b2330a02676ac5abe2c6f",
+      "source": "https://github.com/D33Ai/QSP-Benchmark-Research/blob/9a6c742046ae0a1a564747a8d42bf26d102f6237/research/three_bit_partition/study.py"
+    },
+    "frozen/affine_count.py": {
+      "git_blob_sha1": "98bae499aded59fd64fd0c6a17c288a6c6531cf9",
+      "sha256": "0a87dcc8e8f8c63498461d48b34664ec56e528920b0903c2dd5cd42faad9f43c",
+      "source": "https://github.com/D33Ai/QSP-Benchmark-Research/blob/9a6c742046ae0a1a564747a8d42bf26d102f6237/research/three_bit_partition/affine_count.py"
+    }
+  }
+}
