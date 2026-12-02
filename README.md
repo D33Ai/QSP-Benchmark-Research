@@ -10,9 +10,15 @@ Across 183 constructed and archived inputs, SIAARS reduced generic SAT handoffs 
 
 [Read the paper (PDF)](research/siaars_rank_deficiency/paper/paper.pdf) · [Research overview and findings](research/siaars_rank_deficiency/README.md) · [Browse the code and inputs](research/siaars_rank_deficiency/experiment/) · [Download the replication package](research/siaars_rank_deficiency/downloads/SIAARS_Rank_Deficiency_Replication.zip)
 
-SIAARS stands for **Super Intelligence Assisted Algorithmic Route and Solver**. Earlier releases use the name QSP. Its hybrid quantum–classical architecture inspects an optimization problem, selects a solver suited to its structure and returns evidence for checking the answer. Classical methods are the default. Quantum execution is available when the evidence supports an advantage and the run is authorized. In this CPU study, recognizing a hidden parity rule lets the router reject a misleading candidate or reconstruct an exact integer split. [How the router works](https://github.com/D33Ai/QSP/blob/main/docs/ARCHITECTURE.md)
+SIAARS stands for **Super Intelligence Assisted Algorithmic Route and Solver**. Earlier releases use the name QSP. Its hybrid quantum–classical architecture inspects an optimization problem, selects a solver suited to its structure and returns evidence for checking the answer. Classical methods are the default. Quantum execution is available when the evidence supports an advantage and the run is authorized. In this CPU study, recognizing a hidden parity rule lets the router reject a misleading candidate or reconstruct an exact integer split. [How the research router works](research/siaars_rank_deficiency/README.md)
 
 **Try the hidden parity experiment.** Open the downloaded HTML in a browser, flip group colors and switch on the source equation to see the obstruction move from 600 candidates to zero. Both matched controls let you reconstruct and verify a split of the original 74 weights. Enumeration and verification run offline. [Download the standalone lab](https://github.com/D33Ai/QSP-Benchmark-Research/raw/refs/heads/main/research/siaars_rank_deficiency/SIAARS_Hidden_Parity_Lab.html?download=1) · [View the HTML source](research/siaars_rank_deficiency/SIAARS_Hidden_Parity_Lab.html)
+
+### Research report and independent checks
+
+**Kellar A. Moore and Troy Hamner (co-contributor), D33 AI · December 1, 2026.** Two exact counters read the raw integers and confirmed 0, 66,240 and 386,400 indexed balanced subsets for the obstruction and matched controls. In a new development replay, a bounded classical route handled the seven remaining generic SAT handoffs. The experimental portfolio matched all 183 reference decisions, rechecked 134 integer witnesses and made zero generic SAT calls. The report explains the proofs, measurements, limitations and the blinded experiment needed before deployment.
+
+[Download the research report (PDF)](research/siaars_rank_deficiency/validation_2026_12_01/SIAARS_Research_Report.pdf) · [Proofs, code, data and reproduction steps](research/siaars_rank_deficiency/validation_2026_12_01/README.md) · [Research citation](research/siaars_rank_deficiency/cite.bib)
 
 ## QSP benchmark results and deterministic search experiments
 

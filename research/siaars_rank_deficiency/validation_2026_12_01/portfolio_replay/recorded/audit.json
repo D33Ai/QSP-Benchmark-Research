@@ -1,0 +1,27 @@
+{
+  "measurement_revision": "4242eb2b7b3fa02a3155c0db6e3a86b0ec6dbe74",
+  "predictions_sha256": "341e4e4c1e44ac96fe06efde5f56fdb1fb4cbf358dfe6f30b60838328a862c16",
+  "algorithm_file_sha256": "369b368d2e5993816cd454f12b3271b9b1f3180b9e6a4f3c50169b4da5a7c9bd",
+  "input_count": 183,
+  "outcomes": {
+    "YES": 134,
+    "NO": 49
+  },
+  "routes": {
+    "row_search": 49,
+    "contract": 59,
+    "rank": 14,
+    "bounded_raw": 7,
+    "circuit": 17,
+    "gauge": 36,
+    "odd_digit": 1
+  },
+  "bounded_calls": 7,
+  "generic_calls": 0,
+  "verified_yes_witnesses": 134,
+  "mismatches": [],
+  "python": "3.14.4",
+  "os": "Windows",
+  "node": "v24.14.1",
+  "design": "Development replay on public data. No comparative latency estimate."
+}

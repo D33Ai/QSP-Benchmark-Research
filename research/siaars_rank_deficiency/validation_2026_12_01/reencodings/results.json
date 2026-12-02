@@ -1,0 +1,333 @@
+{
+  "seed": 20261201,
+  "python": "3.14.4",
+  "distinct_original_decks": 3,
+  "reencodings": 36,
+  "checked_witnesses": 24,
+  "observations": [
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 1,
+      "sha256": "d9153495da1c2d8609f074209f711b52c813f95a24b99acfe7c121a0475db54c",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 2,
+      "sha256": "cd57c0f7ed0892780cac32af8cf0849b6ac53c32fc71b1040dce1fb35434124f",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 3,
+      "sha256": "a56032ab9be17f56d53cbfd629823b039c8e7413d252c4b4c02b720b42d2a7ce",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 4,
+      "sha256": "86166cf51beb7761fd06ab5a763485f2436de4337faf416fa5dc9737482ae068",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 5,
+      "sha256": "c8655091e7adbe04df0d0f53179f06b3418499eca6e4c43bfc241bf0f80b1ee6",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 6,
+      "sha256": "dba37ede846bf4231000c9ec8314dea419915039906b4539fca0a14d6ff8cfc4",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 7,
+      "sha256": "7260c0e18d038312105f39f5e50bdfe1eba163dacd6ccb474f6d88f9e28cfe29",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 8,
+      "sha256": "ed8cb25858f0a094d7fa8c1a772f54275180b81895e7aaae282b663c2972d635",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 9,
+      "sha256": "abc530dca2c30f8d1ba8423777cc7cdac0dea96154a26c556fcfaa9fb0f25e07",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 10,
+      "sha256": "adb9e5d0460c17099fbcb5c3fee0f4a7abdf3ac9df64dba6f0db3ff9fcdde264",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 11,
+      "sha256": "1d9867ea325038d4a8262e08462b658133cfdd93ff17130e4c9dbb347f63a8ae",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_cyclic_control",
+      "trial": 12,
+      "sha256": "5830fa956e64ec6227a721ae711963afa4a19e03add83213f5ac296b3e5c2373",
+      "free": 3240,
+      "attainable": 1680,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 1,
+      "sha256": "3802df0f3cb809b097efaf369a287e9a9920b336db3b952fdd1374c819751120",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 2,
+      "sha256": "50252d99b9cf0c769b6da2d00c881754e818cdcd00f999c99e15b29830134d3b",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 3,
+      "sha256": "0ae43b72828af2f08f69aa68819c89b2da37187e858a4c1178c471eca89b59ae",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 4,
+      "sha256": "32174e40c18ef2c7b0b867ccac09188f8599b0cb88a3d5b52a4acc73c0cbeb1f",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 5,
+      "sha256": "e684642ab226aabf09f9a53226aa5203421c10c1ff7c8e66ca74dbc708fe1a6d",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 6,
+      "sha256": "5ec12da277b459cb472e819a65b0cded38d31045c6fd662e86f8c4ea84590adc",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 7,
+      "sha256": "5c9b7c200bcf0781ceb91e93b14fb9e532fca5f31ba1059f826c04bd1693f5a0",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 8,
+      "sha256": "f40b30724a7128dcdec7cbadee929c529fc879ab974e4db4fd1e59c39a9666d4",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 9,
+      "sha256": "18769e853ce38292d5161e8721a87d1982af34a7a8c39576d6b393a89b079c67",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 10,
+      "sha256": "8029e27d7a5fa2ebdd7a70436c53aa9d17b07309e49b90c103a3a336ea409c2b",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 11,
+      "sha256": "b5a7d3458c066724bd2243e3b3947b211322a5c164debab86dce70a6e3290544",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_obstruction",
+      "trial": 12,
+      "sha256": "31db4d7cbcb959520f1833de8c3cadd0c38b0b252afd3140b60d97bc9902cd60",
+      "free": 600,
+      "attainable": 0,
+      "status": "NO",
+      "witness_checked_on_original": false
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 1,
+      "sha256": "00e16991791c47a019ed6cc20fc8e052eea898e8661e899cc8e8ae1cac68685e",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 2,
+      "sha256": "99156502af6ee37941e566b1a7b4deca3922a8c71d52fe21db89a190cbbe2c24",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 3,
+      "sha256": "1d1c019b2daf39468f8cbf4b381198e29f38b394fcb8b5462f4432bd17994aa6",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 4,
+      "sha256": "df4d4a0e695c4612860205fc0590359c7e7728bc94448948a2958bfe66e21060",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 5,
+      "sha256": "c53786e7e29665facc29e60ad34a54c2523ad441763f6840286b8154c8e38d67",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 6,
+      "sha256": "e3cba3395f85d5baede9ba303330d0d1f04804bfde67990968b7d7362389a05a",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 7,
+      "sha256": "3b82ae4efb4cc2e21e9fe3a0171379a6afcd07d916dd9c99cc0e049e139a8038",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 8,
+      "sha256": "c6ff179ffaa5f74b0245edcd57d293c7619f73bfbc899fe58ed1d8ff9cbef326",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 9,
+      "sha256": "5bce656d79070fee2e05b852adbc8ea9f6d3a0af1b6f856d4d3980f0fd7dcbed",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 10,
+      "sha256": "9d1577fe6ca46076137c53c3ab371f7869eb0ae5657a00fbef524813eb9eaaf7",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 11,
+      "sha256": "8bc9a6c492f04b707508ebe983ab3dd47e403d02d3f07f23cba35f06c09cd72a",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    },
+    {
+      "deck": "codim1_twist_control",
+      "trial": 12,
+      "sha256": "b1e3c7a448171382d39f85e013f83a392efe265adc422f46b4f7d8523e9e0ae7",
+      "free": 1320,
+      "attainable": 360,
+      "status": "YES",
+      "witness_checked_on_original": true
+    }
+  ]
+}

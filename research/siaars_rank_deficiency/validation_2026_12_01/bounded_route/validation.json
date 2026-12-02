@@ -1,0 +1,218 @@
+{
+  "node": "v24.14.1",
+  "scope": "one shared Node process, after two warm runs per case, 14 retained per case, round-robin forward/reverse; in-memory raw JSON parse through decision and witness checking; excludes file I/O and process start",
+  "results": [
+    {
+      "id": "i014",
+      "samples": [
+        0.425,
+        0.455,
+        0.374,
+        0.511,
+        0.349,
+        0.353,
+        0.376,
+        0.308,
+        0.305,
+        0.306,
+        0.309,
+        0.307,
+        0.3,
+        0.313
+      ],
+      "median": 0.33099999999999996,
+      "min": 0.3,
+      "max": 0.511
+    },
+    {
+      "id": "i020",
+      "samples": [
+        9.764,
+        4.07,
+        5.655,
+        3.913,
+        3.604,
+        3.676,
+        3.629,
+        3.491,
+        4.028,
+        3.511,
+        3.494,
+        3.557,
+        3.66,
+        3.668
+      ],
+      "median": 3.664,
+      "min": 3.491,
+      "max": 9.764
+    },
+    {
+      "id": "i022",
+      "samples": [
+        15.954,
+        11.095,
+        12.435,
+        8.765,
+        7.51,
+        7.594,
+        8.455,
+        7.666,
+        7.889,
+        7.625,
+        7.462,
+        7.619,
+        8.251,
+        7.52
+      ],
+      "median": 7.7775,
+      "min": 7.462,
+      "max": 15.954
+    },
+    {
+      "id": "i031",
+      "samples": [
+        15.487,
+        6.405,
+        3.469,
+        3.397,
+        3.224,
+        3.337,
+        3.333,
+        3.359,
+        3.158,
+        3.43,
+        3.359,
+        3.572,
+        3.255,
+        3.369
+      ],
+      "median": 3.364,
+      "min": 3.158,
+      "max": 15.487
+    },
+    {
+      "id": "i040",
+      "samples": [
+        6.073,
+        5.362,
+        5.891,
+        3.338,
+        3.237,
+        3.255,
+        3.52,
+        3.38,
+        3.244,
+        3.307,
+        3.345,
+        3.269,
+        3.35,
+        3.268
+      ],
+      "median": 3.3415,
+      "min": 3.237,
+      "max": 6.073
+    },
+    {
+      "id": "i042",
+      "samples": [
+        7.083,
+        4.025,
+        6.208,
+        3.599,
+        3.474,
+        3.542,
+        3.744,
+        3.54,
+        3.619,
+        3.484,
+        3.593,
+        3.505,
+        3.497,
+        3.438
+      ],
+      "median": 3.5675,
+      "min": 3.438,
+      "max": 7.083
+    },
+    {
+      "id": "new054",
+      "samples": [
+        0.393,
+        0.267,
+        0.397,
+        0.238,
+        0.188,
+        0.267,
+        0.346,
+        0.198,
+        0.202,
+        0.193,
+        0.206,
+        0.204,
+        0.195,
+        0.198
+      ],
+      "median": 0.205,
+      "min": 0.188,
+      "max": 0.397
+    }
+  ],
+  "bruteChecks": {
+    "yes": 93,
+    "no": 57
+  },
+  "widthGuard": {
+    "decision": "DEFER",
+    "reason": "remaining minimum degree exceeds width cap",
+    "recognized": true,
+    "variables": 14,
+    "peakWidth": 0,
+    "blockedWidth": 13,
+    "steps": 0,
+    "ms": 0.064
+  },
+  "compared": [
+    {
+      "id": "i014",
+      "truth": "NO",
+      "decision": "NO",
+      "match": true
+    },
+    {
+      "id": "i020",
+      "truth": "YES",
+      "decision": "YES",
+      "match": true
+    },
+    {
+      "id": "i022",
+      "truth": "NO",
+      "decision": "NO",
+      "match": true
+    },
+    {
+      "id": "i031",
+      "truth": "YES",
+      "decision": "YES",
+      "match": true
+    },
+    {
+      "id": "i040",
+      "truth": "YES",
+      "decision": "YES",
+      "match": true
+    },
+    {
+      "id": "i042",
+      "truth": "YES",
+      "decision": "YES",
+      "match": true
+    },
+    {
+      "id": "new054",
+      "truth": "NO",
+      "decision": "NO",
+      "match": true
+    }
+  ]
+}

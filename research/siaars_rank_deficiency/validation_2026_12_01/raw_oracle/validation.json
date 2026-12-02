@@ -1,0 +1,54 @@
+{
+  "seed": 20261201,
+  "literal_fixtures": 131,
+  "literal_yes": 65,
+  "literal_no": 66,
+  "malformed_or_out_of_scope_rejected": 4,
+  "challenge_relabelings": [
+    {
+      "source_sha256": "28ae56be9dd4a76dfe4bd5542d1ce67b22a4abe80078b722a5dc3f9e46a72c70",
+      "variant": "reverse_items",
+      "index_count": 386400
+    },
+    {
+      "source_sha256": "28ae56be9dd4a76dfe4bd5542d1ce67b22a4abe80078b722a5dc3f9e46a72c70",
+      "variant": "reverse_digits",
+      "index_count": 386400
+    },
+    {
+      "source_sha256": "28ae56be9dd4a76dfe4bd5542d1ce67b22a4abe80078b722a5dc3f9e46a72c70",
+      "variant": "shuffle_items_and_digits",
+      "index_count": 386400
+    },
+    {
+      "source_sha256": "d57d1796e0896eb09f4ec1fab25c173126ab26dea1c9b3ec2c78961b06988c26",
+      "variant": "reverse_items",
+      "index_count": 0
+    },
+    {
+      "source_sha256": "d57d1796e0896eb09f4ec1fab25c173126ab26dea1c9b3ec2c78961b06988c26",
+      "variant": "reverse_digits",
+      "index_count": 0
+    },
+    {
+      "source_sha256": "d57d1796e0896eb09f4ec1fab25c173126ab26dea1c9b3ec2c78961b06988c26",
+      "variant": "shuffle_items_and_digits",
+      "index_count": 0
+    },
+    {
+      "source_sha256": "731f23e90e98a087ade53a55480754be237529556e3888ba260e012340a7d44a",
+      "variant": "reverse_items",
+      "index_count": 66240
+    },
+    {
+      "source_sha256": "731f23e90e98a087ade53a55480754be237529556e3888ba260e012340a7d44a",
+      "variant": "reverse_digits",
+      "index_count": 66240
+    },
+    {
+      "source_sha256": "731f23e90e98a087ade53a55480754be237529556e3888ba260e012340a7d44a",
+      "variant": "shuffle_items_and_digits",
+      "index_count": 66240
+    }
+  ]
+}

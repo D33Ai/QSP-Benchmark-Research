@@ -9,6 +9,8 @@
 
 **Interactive companion.** Color the 18 groups, inspect the 14 exact triples and toggle the hidden parity relation. The browser enumerates all 262,144 assignments per deck and reconstructs exact integer witnesses for attainable colorings of both controls. Download the file and open it in a browser to run it offline. [Download the interactive lab](https://github.com/D33Ai/QSP-Benchmark-Research/raw/refs/heads/main/research/siaars_rank_deficiency/SIAARS_Hidden_Parity_Lab.html?download=1) · [HTML source](SIAARS_Hidden_Parity_Lab.html)
 
+**December 1 research report.** Kellar A. Moore and Troy Hamner (co-contributor), D33 AI. Read the raw-integer counting cross-check, the bounded fallback experiment and the evidence for the next promotion decision. [Research report PDF](validation_2026_12_01/SIAARS_Research_Report.pdf) · [Validation code and raw records](validation_2026_12_01/README.md).
+
 ### Why one parity equation matters
 
 Imagine coloring groups red or blue. Each triple must contain both colors. A coloring can satisfy every triple while assigning colors the original integers could never produce together. In a 74-weight example there are **600** ways to satisfy the visible triples. One additional parity equation rules out all 600. Exchanging the endpoints of two connections gives a puzzle with the same size and rank, where **360** group colorings do yield partitions. A group coloring can correspond to multiple integer subsets. [Construction and matched controls](experiment/CHALLENGE.md)
